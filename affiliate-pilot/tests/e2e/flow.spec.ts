@@ -118,7 +118,7 @@ test("11-12. 収益を記録し、グラフと改善提案を確認する", asyn
   await page.getByLabel("発生成約数").fill("1");
   await page.getByRole("button", { name: "記録する" }).click();
   await expect(page.getByText("記録しました")).toBeVisible();
-  await page.reload();
+  await page.goto("/analytics?period=30"); // 月初でも昨日の記録が入る期間で見る
   await expect(page.getByRole("img", { name: /報酬の推移/ }).first()).toBeVisible();
   await expect(page.getByText("2.00%").first()).toBeVisible(); // CTR = 40 / 2000
   await expect(page.getByText("未計測").first()).toBeVisible(); // 確定報酬は未入力
@@ -275,4 +275,15 @@ test("サイト・SNSからおすすめ案件を提案（テキスト貼り付�
   await expect(page.getByRole("heading", { name: "1. 転職・キャリア に合う案件" })).toBeVisible();
   await expect(page.getByText("転職エージェント（無料面談予約）")).toBeVisible();
   await expect(page.getByText(/判定の確からしさ：(高|中)/)).toBeVisible();
+});
+
+test("稼げるジャンル：推定とやり方を見て、数字を変えると再計算される", async ({ page }) => {
+  await page.goto("/knowledge");
+  await page.getByRole("button", { name: /^転職・就職/ }).click();
+  await expect(page.getByTestId("estimate")).toHaveText("¥6,000");
+  await page.getByLabel("月の表示回数").fill("50000");
+  await expect(page.getByTestId("estimate")).toHaveText("¥60,000");
+  await expect(page.getByText("自分がいた業界と職種に絞る")).toBeVisible();
+  await page.getByRole("button", { name: "ジャンル一覧へ戻る" }).click();
+  await expect(page.getByRole("heading", { name: "はじめは避ける" })).toBeVisible();
 });

@@ -97,7 +97,8 @@ export function HomeSimple({ tasks, stage, stageLabels, confirmed, target, strea
         </Card>
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Link href="/knowledge" className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-card transition-colors hover:border-primary sm:col-span-2"><Lightbulb className="size-6 text-primary" /><span><strong className="block">稼げるジャンル</strong><span className="text-xs text-muted-foreground">収入の推定とやり方を見る</span></span></Link>
         <Link href="/academy" className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-card transition-colors hover:border-primary"><GraduationCap className="size-6 text-primary" /><span><strong className="block">学ぶ</strong><span className="text-xs text-muted-foreground">用語や手順が分からないとき</span></span></Link>
         <Link href="/offers/recommend" className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-card transition-colors hover:border-primary"><Sparkles className="size-6 text-primary" /><span><strong className="block">おすすめ案件を提案</strong><span className="text-xs text-muted-foreground">サイトやSNSのURLから</span></span></Link>
         <Link href="/coach" className="flex items-center gap-3 rounded-xl border bg-card p-4 shadow-card transition-colors hover:border-primary"><MessageCircleQuestion className="size-6 text-primary" /><span><strong className="block">AIに相談</strong><span className="text-xs text-muted-foreground">次に何をするか迷ったとき</span></span></Link>

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const GROUPS: [string, readonly string[]][] = [
   ["はじめる", ["/", "/coach", "/roadmap", "/challenge"]],
   ["育てる", ["/accounts", "/accounts/assessment", "/academy"]],
-  ["稼ぐ", ["/offers", "/content", "/automation", "/analytics"]],
+  ["稼ぐ", ["/knowledge", "/offers", "/content", "/automation", "/analytics"]],
   ["", ["/settings"]],
 ];
 

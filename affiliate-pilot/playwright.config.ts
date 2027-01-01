@@ -9,7 +9,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${PORT}`, locale: "ja-JP", timezoneId: "Asia/Tokyo", trace: "retain-on-failure" },
+  use: { baseURL: `http://localhost:${PORT}`, launchOptions: process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}, locale: "ja-JP", timezoneId: "Asia/Tokyo", trace: "retain-on-failure" },
   projects: [
     { name: "pc", testMatch: /flow\.spec\.ts/, use: { ...devices["Desktop Chrome"] } },
     { name: "smartphone", testMatch: /mobile\.spec\.ts/, dependencies: ["pc"], use: { ...devices["Pixel 7"] } },

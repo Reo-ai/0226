@@ -1,5 +1,5 @@
 import {
-  Bot, Briefcase, ChartColumn, Gauge, GraduationCap, LayoutDashboard, Map, Settings, SquarePen, Trophy, Users, Zap,
+  BookOpen, Bot, Briefcase, ChartColumn, Gauge, GraduationCap, LayoutDashboard, Map, Settings, SquarePen, Trophy, Users, Zap,
 } from "lucide-react";
 
 export const NAV = [
@@ -10,6 +10,7 @@ export const NAV = [
   { href: "/accounts", label: "アカウント", icon: Users },
   { href: "/accounts/assessment", label: "戦闘力診断", icon: Gauge },
   { href: "/academy", label: "攻略大学", icon: GraduationCap },
+  { href: "/knowledge", label: "稼げるジャンル", icon: BookOpen },
   { href: "/offers", label: "案件分析", icon: Briefcase },
   { href: "/content", label: "コンテンツ工房", icon: SquarePen },
   { href: "/automation", label: "自動化センター", icon: Zap },
@@ -38,6 +39,7 @@ export const SIMPLE_LABEL: Record<string, string> = {
   "/accounts": "自分のSNS・ブログ",
   "/accounts/assessment": "アカウント診断",
   "/academy": "学ぶ",
+  "/knowledge": "稼げるジャンル",
   "/offers": "紹介する商品を選ぶ",
   "/offers/recommend": "おすすめ案件を提案",
   "/content": "投稿を作る",
@@ -48,6 +50,7 @@ export const SIMPLE_LABEL: Record<string, string> = {
 
 /** パンくず用のラベル */
 export const SEGMENT_LABEL: Record<string, string> = {
+  knowledge: "稼げるジャンル",
   recommend: "おすすめ案件を提案",
   coach: "AI司令塔",
   roadmap: "90日ロードマップ",

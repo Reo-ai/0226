@@ -104,6 +104,12 @@ th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line
 pre.out { white-space: pre-wrap; word-break: break-word; background: var(--soft); border-radius: 10px; padding: 12px; font-family: inherit; margin: 0; }
 .lint li { font-size: 13px; } .lint .ng { color: var(--bad); } .lint .ok { color: var(--good); }
 .bottom { display: none; }
+.kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.kg button, .kg .no { text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kg button { cursor: pointer; } .kg button:hover { border-color: var(--accent); } .kg b { font-size: 15px; }
+.kg .est { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dist { display: grid; grid-template-columns: max-content 1fr 3.5em; gap: 6px 10px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.dist .bar { height: 10px; }
 .chart { width: 100%; height: auto; }
 @media (max-width: 900px) {
   .side { display: none; }
@@ -131,9 +137,11 @@ window.addEventListener("error", (e) => { const d = document.createElement("div"
 // ---------- データ（このブラウザにだけ保存） ----------
 const KEY = "affiliate-pilot-simple-v1";
 let COURSES = [];
-const COURSES_URL = "https://raw.githubusercontent.com/Reo-ai/0226/claude/tiktok-auto-pipeline-JXaiW/affiliate-pilot/public/courses.json";
+const COURSES_URL = "./courses.json";
 let coursesError = false;
-fetch(COURSES_URL).then((r) => r.json()).then((d) => { COURSES = d; render(); }).catch(() => { coursesError = true; render(); });
+fetch(COURSES_URL).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { COURSES = d; if (route === "learn" || route === "lesson") render(); }).catch(() => { coursesError = true; if (route === "learn") render(); });
+let KN = null, knError = false;
+fetch(COURSES_URL.replace("courses.json", "knowledge.json")).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { KN = d; if (route === "knowledge") render(); }).catch(() => { knError = true; if (route === "knowledge") render(); });
 const PLATFORMS = { blog: "ブログ", instagram: "Instagram", x: "X（旧Twitter）", tiktok: "TikTok", youtube: "YouTube" };
 const OFFER_STATUS = { candidate: "候補", applied: "申請中", approved: "提携済み", rejected: "否認", paused: "停止" };
 const ASPS = ["A8.net", "もしもアフィリエイト", "afb（アフィb）", "バリューコマース", "アクセストレード", "Amazonアソシエイト", "楽天アフィリエイト", "その他"];
@@ -194,27 +202,28 @@ function todayTasks() {
 }
 
 // ---------- 画面 ----------
-const NAV = [["home", "ホーム"], ["learn", "学ぶ"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
-const ICON = { home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
+const NAV = [["home", "ホーム"], ["learn", "学ぶ"], ["knowledge", "稼げるジャンル"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
+const ICON = { home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", knowledge: "M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4zM12 6v14", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
 const svg = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-let route = "home", sub = null;
+let route = "home", sub = null, moving = false;
 function nav() {
   const cur = route === "lesson" ? "learn" : route;
   document.getElementById("sidenav").innerHTML = `<div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M16 5 L20 16 L16 27 L12 16 Z" fill="var(--accent)"/><path d="M5 16 L16 12 L27 16 L16 20 Z" fill="currentColor" opacity=".9"/></svg><span>Affiliate Pilot<small>かんたん版・ブラウザで動く</small></span></div>`
     + NAV.map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l}</a>`).join("")
     + `<div class="foot">データはこのブラウザの中にだけ保存されます</div>`;
-  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
+  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings" && k !== "knowledge").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
 }
-function go(r, s) { sub = s ?? null; if (location.hash !== "#" + r) location.hash = r; else render(); }
+function go(r, s) { sub = s ?? null; if (location.hash !== "#" + r) { moving = true; location.hash = r; } else render(); }
 function render() {
   route = (location.hash || "#home").slice(1); if (!NAV.some(([k]) => k === route) && route !== "lesson") route = "home";
   nav();
   const v = document.getElementById("view");
   if (!S.profile && route === "home") { v.innerHTML = onboarding(); bind(v); window.scrollTo(0, 0); return; }
-  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView }[route]();
+  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView, knowledge }[route]();
   bind(v); window.scrollTo(0, 0);
 }
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { if (!moving) sub = null; moving = false; render(); });
+document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); go(a.getAttribute("href").slice(1)); } });
 
 function onboarding() {
   return `<div class="top"><div><h1>はじめに、目標を決めましょう</h1><p>3つ答えるだけ。あとから設定でいつでも変えられます。</p></div></div>
@@ -251,7 +260,7 @@ function home() {
     <p class="small muted" style="margin:8px 0 0">目標 ${yen(p.goal)}（達成率 ${pct(rate, 0)}）。${(confirmed ?? 0) < p.goal ? "あと " + yen(p.goal - (confirmed ?? 0)) + "。" : "目標に到達しました。"}報酬は、申し込みが「承認」されてから確定します。</p>
     ${tips()}
   </section>
-  <div class="linkcards"><a href="#learn"><strong>学ぶ</strong><span>用語や手順が分からないとき</span></a><a href="#make"><strong>投稿を作る</strong><span>テンプレで下書きを作る</span></a><a href="#record"><strong>成果を記録</strong><span>昨日の数字を入れる</span></a><a href="#recommend"><strong>おすすめ案件を提案</strong><span>サイトやSNSのURLから</span></a></div>`;
+  <div class="linkcards"><a href="#knowledge"><strong>稼げるジャンル</strong><span>収入の推定とやり方を見る</span></a><a href="#learn"><strong>学ぶ</strong><span>用語や手順が分からないとき</span></a><a href="#make"><strong>投稿を作る</strong><span>テンプレで下書きを作る</span></a><a href="#record"><strong>成果を記録</strong><span>昨日の数字を入れる</span></a><a href="#recommend"><strong>おすすめ案件を提案</strong><span>サイトやSNSのURLから</span></a></div>`;
 }
 function tips() {
   const r = S.records.slice(-14), clicks = sum(r, "clicks"), imp = sum(r, "imp"), conv = sum(r, "conv"), ctr = ratio(clicks, imp), cvr = ratio(conv, clicks);
@@ -264,11 +273,13 @@ function tips() {
 const term = (k) => `<button type="button" class="term" data-term="${k}" aria-label="${TERMS[k][0]}の説明">?</button>`;
 
 function learn() {
-  if (sub) { const c = COURSES.find((x) => x.id === sub); return `<div class="top"><div><h1>${esc(c.title)}</h1><p>${c.level}・全${c.lessons.length}レッスン・${lessonsDone(c.id)}完了</p></div><button class="btn" data-go="learn">← 講座一覧</button></div>
+  const c = sub && COURSES.find((x) => x.id === sub);
+  if (c) { return `<div class="top"><div><h1>${esc(c.title)}</h1><p>${c.level}・全${c.lessons.length}レッスン・${lessonsDone(c.id)}完了</p></div><button class="btn" data-go="learn">← 講座一覧</button></div>
     <p class="muted small" style="margin:0">${esc(c.summary)}</p>
     <ul class="lessons">${c.lessons.map((l, i) => `<li><button class="${S.progress[l.id]?.done ? "done" : ""}" data-lesson="${l.id}"><span class="n">${S.progress[l.id]?.done ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}</span><span class="small muted">${l.min}分</span></button></li>`).join("")}</ul>`; }
   if (!COURSES.length) return `<div class="top"><div><h1>学ぶ</h1></div></div><p class="muted">${coursesError ? "講座データを読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。" : "講座データを読み込んでいます…"}</p>`;
   return `<div class="top"><div><h1>学ぶ</h1><p>8講座・57レッスン。上から順に進めるのがおすすめです。</p></div></div>
+  <div class="linkcards"><a href="#knowledge"><strong>稼げるジャンル →</strong><span>25ジャンルの報酬の目安、収入の推定、やり方</span></a></div>
   <div class="courses">${COURSES.map((c) => { const d = lessonsDone(c.id); return `<button data-course="${c.id}"><span class="row" style="justify-content:space-between"><strong>${c.no}. ${esc(c.title)}</strong><span class="pill ${d === c.lessons.length ? "good" : d ? "acc" : ""}">${d}/${c.lessons.length}</span></span><span class="small muted">${esc(c.summary.slice(0, 60))}…</span><span class="bar" style="height:6px"><i style="width:${d / c.lessons.length * 100}%"></i></span></button>`; }).join("")}</div>`;
 }
 function lesson() {
@@ -453,6 +464,58 @@ async function runRecommend() {
   const first = document.querySelector("#view section.card"); if (first) first.scrollIntoView({ behavior: "smooth" });
 }
 
+// ---------- 稼げるジャンル（調査データ knowledge.json） ----------
+let KE = null;
+const estimate = (views, ctr, cvr, appr, unit) => Math.round(views * ctr / 100 * cvr / 100 * appr / 100 * unit);
+const needViews = (goal, ctr, cvr, appr, unit) => { const per = ctr / 100 * cvr / 100 * appr / 100 * unit; return per > 0 ? Math.ceil(goal / per / 100) * 100 : null; };
+const payRange = (g) => g.min == null ? "購入額の2〜8%" : `${yen(g.min)}〜${yen(g.max)}`;
+const srcLinks = (ids) => `<p class="small muted" style="margin:8px 0 0">出典：${ids.map((i) => `<a href="${esc(KN.sources[i].url)}" target="_blank" rel="noopener">${esc(KN.sources[i].title)}</a>`).join("、")}</p>`;
+const ul = (xs) => `<ul style="margin:4px 0 0;padding-left:20px">${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+function knowledge() {
+  if (!KN) return `<div class="top"><div><h1>稼げるジャンル</h1></div></div><p class="muted">${knError ? "調査データを読み込めませんでした。ページを再読み込みしてください。" : "調査データを読み込んでいます…"}</p>`;
+  if (!KE) KE = { views: KN.estimate.views, ctr: KN.estimate.ctr };
+  const g = sub && KN.genres.find((x) => x.id === sub);
+  if (g) return genreView(g);
+  return `<div class="top"><div><h1>稼げるジャンル</h1><p>${esc(KN.headline)}</p></div></div>
+  <section class="card"><h2>収入を推定する</h2><div class="grid2"><label class="f">月の表示回数（全投稿の合計）<input id="k-views" type="number" min="0" step="1000" inputmode="numeric" value="${KE.views}"></label><label class="f">リンクを押す人の割合（%）<input id="k-ctr" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="${KE.ctr}"></label></div><p class="small muted" style="margin:10px 0 0">${esc(KN.estimate.note)}</p></section>
+  <div id="k-list">${genreList()}</div>
+  <section class="card"><h2>実際の収入の分布</h2><div class="dist">${KN.income.map(([l, v]) => `<span>${esc(l)}</span><span class="bar"><i style="width:${v / 30 * 100}%"></i></span><span>${v.toFixed(1)}%</span>`).join("")}</div><p class="small" style="margin:10px 0 0">${esc(KN.incomeNote)}</p>${srcLinks(KN.incomeSources)}</section>
+  <section class="card"><h2>市場の動き</h2>${ul(KN.market)}${srcLinks(KN.marketSources)}</section>
+  <section class="card"><h2>媒体ごとの特徴</h2>${KN.media.map((m) => `<h3 style="font-size:15px;margin:12px 0 2px">${esc(m.name)}</h3><p style="margin:0">${esc(m.fit)}。${esc(m.rule)}</p><p class="small muted" style="margin:2px 0 0">報酬：${esc(m.pay)}</p>${srcLinks(m.sources)}`).join("")}</section>
+  <section class="card"><h2>物販の料率</h2><div class="tbl"><table><thead><tr><th>商品</th><th class="n">Amazon</th><th class="n">楽天</th></tr></thead><tbody>${KN.rates.map((x) => `<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="n">${x[2]}</td></tr>`).join("")}</tbody></table></div><p class="small" style="margin:10px 0 0">${esc(KN.ratesNote)}</p>${srcLinks(KN.ratesSources)}</section>
+  <section class="card"><h2>YouTubeの解説動画</h2><p class="note">${esc(KN.video.note)}</p>${KN.video.items.map((v) => `<p style="margin:10px 0 0"><a href="${esc(v[2])}" target="_blank" rel="noopener">${esc(v[1])}</a><br><span class="small muted">${esc(v[0])}</span><br>${esc(v[3])}</p>`).join("")}</section>
+  <section class="card"><h2>守るルール</h2>${KN.rules.map((x) => `<h3 style="font-size:15px;margin:12px 0 2px">${esc(x[0])}</h3><p style="margin:0">${esc(x[1])}</p>${srcLinks(x[2])}`).join("")}</section>
+  <section class="card"><h2>月5万円までの進め方</h2><ol style="margin:0;padding-left:20px">${KN.steps.map((x) => `<li style="margin-bottom:6px"><strong>${esc(x[0])}：${esc(x[1])}</strong><br>${esc(x[2])}</li>`).join("")}</ol><p class="small muted" style="margin:6px 0 0">${esc(KN.stepsNote)}</p></section>
+  <section class="card"><h2>このデータの限界</h2>${ul(KN.caveats)}<p class="small muted" style="margin:8px 0 0">確認日：${esc(KN.checkedAt)}</p></section>`;
+}
+function genreList() {
+  return ["start", "exp", "avoid"].map((t) => `<section style="margin-bottom:18px"><h2 style="font-size:17px">${esc(KN.tiers[t][0])}</h2><p class="small muted" style="margin:2px 0 8px">${esc(KN.tiers[t][1])}</p><div class="kg">${KN.genres.filter((g) => g.tier === t).map((g) => {
+    if (!g.id) return `<div class="no"><b>${esc(g.name)}</b><span class="small">${esc(g.why)}</span></div>`;
+    const e = g.estimate, f = (c) => estimate(KE.views, KE.ctr, c, e.approval, e.unit);
+    return `<button data-genre="${g.id}"><b>${esc(g.name)}</b><span class="est">月 ${yen(f(e.cvr[0]))}〜${yen(f(e.cvr[2]))}</span><span class="small muted">1件 ${payRange(g)}・${esc(g.condition)}</span><span class="small" style="color:var(--accent)">やり方を見る →</span></button>`;
+  }).join("")}</div></section>`).join("");
+}
+function genreView(g) {
+  const e = g.estimate, n = (id, l, v, step) => `<label class="f">${l}<input id="${id}" type="number" min="0" step="${step}" inputmode="decimal" value="${v}"></label>`;
+  return `<div class="top"><div><p class="small muted" style="margin:0">${esc(KN.tiers[g.tier][0])}</p><h1>${esc(g.name)}</h1></div><button class="btn" data-go="knowledge">← ジャンル一覧</button></div>
+  <section class="card"><p style="margin:0">${esc(g.why)}</p><p style="margin:8px 0 0"><strong>1件の報酬：</strong>${payRange(g)}<br><strong>成果の条件：</strong>${esc(g.condition)}<br><strong>向く媒体：</strong>${esc(g.bestMedia)}</p>${g.note ? `<p class="note" style="margin:10px 0 0">${esc(g.note)}</p>` : ""}${srcLinks(g.sources)}</section>
+  <section class="card"><h2>収入の推定</h2><div id="k-out"></div><div class="grid2" style="margin-top:12px">${n("k-views", "月の表示回数", KE.views, 1000)}${n("k-ctr", "リンクを押す人の割合（%）", KE.ctr, 0.1)}${n("k-cvr", "押した人が申し込む割合（%）", e.cvr[1], 0.1)}${n("k-appr", "承認される割合（%）", e.approval, 1)}${n("k-unit", "1件の報酬（円）", e.unit, 100)}</div><p class="small muted" style="margin:10px 0 0">${esc(KN.estimate.note)}</p></section>
+  <section class="card"><h2>やり方</h2><p style="margin:0 0 6px"><strong>狙い方：</strong>${esc(g.how)}</p><ol style="margin:0;padding-left:20px">${g.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol></section>
+  <section class="card"><h2>最初の投稿ネタ</h2>${ul(g.ideas)}<div class="row" style="margin-top:12px"><button class="btn primary" data-go="make">投稿を作る</button><button class="btn" data-go="offers">案件を登録する</button></div></section>`;
+}
+function bindKnowledge(v) {
+  v.querySelectorAll("[data-genre]").forEach((b) => b.onclick = () => go("knowledge", b.dataset.genre));
+  if (!$("k-views")) return;
+  const val = (id) => Math.max(0, num(id) || 0);
+  const upd = () => {
+    KE = { views: val("k-views"), ctr: val("k-ctr") };
+    if ($("k-list")) { $("k-list").innerHTML = genreList(); $("k-list").querySelectorAll("[data-genre]").forEach((b) => b.onclick = () => go("knowledge", b.dataset.genre)); }
+    if ($("k-out")) { const a = [KE.ctr, val("k-cvr"), val("k-appr"), val("k-unit")], need = needViews(50000, ...a); $("k-out").innerHTML = `<p style="margin:0">月の見込み</p><strong style="font-size:30px;font-variant-numeric:tabular-nums">${yen(estimate(KE.views, ...a))}</strong><p style="margin:4px 0 0">月5万円に必要な表示回数：${need == null ? "計算できません" : need.toLocaleString("ja-JP") + "回"}</p>`; }
+  };
+  ["k-views", "k-ctr", "k-cvr", "k-appr", "k-unit"].forEach((i) => { if ($(i)) $(i).oninput = upd; });
+  upd();
+}
+
 // ---------- 操作 ----------
 const $ = (id) => document.getElementById(id);
 const num = (id) => { const v = $(id)?.value; return v === "" || v == null ? null : Number(v); };
@@ -473,6 +536,7 @@ function bind(v) {
   v.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => setT(b.dataset.done, "done"));
   v.querySelectorAll("[data-skip]").forEach((b) => b.onclick = () => setT(b.dataset.skip, "skipped"));
   v.querySelectorAll("[data-toggle]").forEach((b) => b.onclick = () => { const t = tk.find((x) => x.id === b.dataset.toggle); setT(t.id, t.status === "done" ? "todo" : "done"); });
+  bindKnowledge(v);
   if ($("rc")) $("rc").onsubmit = (e) => { e.preventDefault(); runRecommend(); };
   if ($("ob")) $("ob").onsubmit = (e) => { e.preventDefault(); S.profile = { goal: num("ob-goal"), minutes: num("ob-min"), platform: $("ob-pf").value, niche: $("ob-niche").value.trim(), started: todayKey() }; S.tasks = {}; save(); toast("準備ができました。今日の1歩から始めましょう"); render(); };
   if ($("st")) $("st").onsubmit = (e) => { e.preventDefault(); S.profile = { ...(S.profile || {}), goal: num("s-goal"), minutes: num("s-min"), platform: $("s-pf").value, niche: $("s-niche").value.trim(), started: $("s-start").value || todayKey() }; S.tasks = {}; save(); toast("保存しました"); render(); };
