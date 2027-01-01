@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c --arg m 'ユーザーのメッセージに「ドキュメント」が含まれています。作業を始める前に、AskUserQuestionで「Googleドキュメント用のスキル（anthropic-skills:google-workspace）を使いますか？」と1回だけ確認してください。「使う」なら、そのスキルを読み込んでからGoogleドキュメントに書きます。Claude Docsなど別の形式では作りません。同じ作業ですでに答えをもらっている場合と、ドキュメントの作成や編集を頼んでいない場合は、確認しないでください。' 'if ((.prompt // \"\") | test(\"ドキュメント\")) then {hookSpecificOutput:{hookEventName:\"UserPromptSubmit\",additionalContext:$m}} else empty end' 2>/dev/null || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
