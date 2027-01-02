@@ -13,8 +13,9 @@ type Task = { id: string; title: string; description: string; priority: number; 
 /** 初心者向けのホーム：今日の1歩を大きく、進み具合は4段階で */
 type Rec = { id: string; title: string; description: string };
 
-export function HomeSimple({ tasks, stage, stageLabels, confirmed, target, streak, dailyMinutes, recs }: {
+export function HomeSimple({ tasks, stage, stageLabels, confirmed, target, streak, dailyMinutes, recs, starter }: {
   tasks: Task[]; stage: number; stageLabels: string[]; confirmed: number | null; target: number; streak: number; dailyMinutes: number; recs: Rec[];
+  starter: { done: number; total: number; title: string; min: number } | null;
 }) {
   const todo = tasks.filter((t) => t.status === "todo");
   const next = todo[0];
@@ -34,6 +35,13 @@ export function HomeSimple({ tasks, stage, stageLabels, confirmed, target, strea
           );
         })}
       </ol>
+
+      {starter && (
+        <Card className="border-primary/40">
+          <CardHeader><CardTitle>最初の1本を出すコース</CardTitle><CardDescription>{starter.done}/{starter.total} 完了・{starter.done ? "次は" : "約2時間で、投稿を1本出すところまで進めます。まずは"}「{starter.title}」（{starter.min}分）</CardDescription></CardHeader>
+          <CardContent><Link href="/start" className={buttonVariants()}>{starter.done ? "続きから進める" : "コースを始める"}<ArrowRight /></Link></CardContent>
+        </Card>
+      )}
 
       <Card className="overflow-hidden border-primary/40">
         <CardHeader className="bg-gradient-to-r from-accent/70 to-transparent">

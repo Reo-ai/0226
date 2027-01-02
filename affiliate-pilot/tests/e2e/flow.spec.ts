@@ -297,3 +297,13 @@ test("稼げるジャンルのネタから投稿作りへ引き継ぎ、AIへの
   await page.getByRole("button", { name: "下書きを作る" }).click();
   await expect(page.getByRole("button", { name: "AIへの指示文をコピー" })).toBeVisible();
 });
+
+test("最初の1本を出すコースを進め、進み具合が残る", async ({ page }) => {
+  await page.goto("/start");
+  await expect(page.getByText("0/7 完了")).toBeVisible();
+  await page.getByRole("button", { name: "完了にする" }).first().click();
+  await expect(page.getByText("1/7 完了")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("1/7 完了")).toBeVisible();
+  await expect(page.getByRole("link", { name: "使う媒体を登録する" })).toBeVisible();
+});

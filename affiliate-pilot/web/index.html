@@ -105,6 +105,8 @@ pre.out { white-space: pre-wrap; word-break: break-word; background: var(--soft)
 .lint li { font-size: 13px; } .lint .ng { color: var(--bad); } .lint .ok { color: var(--good); }
 .bottom { display: none; }
 .ideas { display: flex; flex-direction: column; gap: 8px; } .ideas .btn { justify-content: space-between; text-align: left; }
+.step > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; } .step > summary::-webkit-details-marker { display: none; }
+.step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--good-soft); font-weight: 700; font-size: 13px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; } .chips .btn { padding: 6px 10px; font-size: 13px; text-align: left; }
 .kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
 .kg button, .kg .no { text-align: left; border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -143,7 +145,7 @@ const COURSES_URL = "./courses.json";
 let coursesError = false;
 fetch(COURSES_URL).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { COURSES = d; if (route === "learn" || route === "lesson") render(); }).catch(() => { coursesError = true; if (route === "learn") render(); });
 let KN = null, knError = false;
-fetch(COURSES_URL.replace("courses.json", "knowledge.json")).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { KN = d; if (route === "knowledge" || route === "make") render(); }).catch(() => { knError = true; if (route === "knowledge") render(); });
+fetch(COURSES_URL.replace("courses.json", "knowledge.json")).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { KN = d; if (["knowledge", "make", "start", "home", "learn"].includes(route) && !document.querySelector("#ob")) render(); }).catch(() => { knError = true; if (route === "knowledge" || route === "start") render(); });
 const PLATFORMS = { blog: "ブログ", instagram: "Instagram", x: "X（旧Twitter）", tiktok: "TikTok", youtube: "YouTube" };
 const OFFER_STATUS = { candidate: "候補", applied: "申請中", approved: "提携済み", rejected: "否認", paused: "停止" };
 const ASPS = ["A8.net", "もしもアフィリエイト", "afb（アフィb）", "バリューコマース", "アクセストレード", "Amazonアソシエイト", "楽天アフィリエイト", "その他"];
@@ -204,8 +206,8 @@ function todayTasks() {
 }
 
 // ---------- 画面 ----------
-const NAV = [["home", "ホーム"], ["learn", "学ぶ"], ["knowledge", "稼げるジャンル"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
-const ICON = { home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", knowledge: "M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4zM12 6v14", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
+const NAV = [["home", "ホーム"], ["start", "最初の1本"], ["learn", "学ぶ"], ["knowledge", "稼げるジャンル"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
+const ICON = { start: "M5 21V4m0 1h13l-3 4 3 4H5", home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", knowledge: "M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4zM12 6v14", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
 const svg = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 let route = "home", sub = null, moving = false;
 function nav() {
@@ -213,7 +215,7 @@ function nav() {
   document.getElementById("sidenav").innerHTML = `<div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M16 5 L20 16 L16 27 L12 16 Z" fill="var(--accent)"/><path d="M5 16 L16 12 L27 16 L16 20 Z" fill="currentColor" opacity=".9"/></svg><span>Affiliate Pilot<small>かんたん版・ブラウザで動く</small></span></div>`
     + NAV.map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l}</a>`).join("")
     + `<div class="foot">データはこのブラウザの中にだけ保存されます</div>`;
-  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings" && k !== "knowledge").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
+  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings" && k !== "knowledge" && k !== "start").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
 }
 function go(r, s) { sub = s ?? null; if (location.hash !== "#" + r) { moving = true; location.hash = r; } else render(); }
 function render() {
@@ -221,7 +223,7 @@ function render() {
   nav();
   const v = document.getElementById("view");
   if (!S.profile && route === "home") { v.innerHTML = onboarding(); bind(v); window.scrollTo(0, 0); return; }
-  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView, knowledge }[route]();
+  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView, knowledge, start }[route]();
   bind(v); window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", () => { if (!moving) sub = null; moving = false; render(); });
@@ -238,9 +240,30 @@ function onboarding() {
     </div>
     <button class="btn primary big" type="submit" style="align-self:flex-start">90日プランを作って始める</button>
   </form>
-  <p class="small muted">このブラウザ版は、入力したデータをあなたのブラウザの中にだけ保存します。別の端末には引き継がれません。先に中身を見たい場合は、メニューの「学ぶ」「案件」などはこのままでも使えます。</p>`;
+  <p class="small muted">このブラウザ版は、入力したデータをあなたのブラウザの中にだけ保存します。別の端末には引き継がれません。先に中身を見たい場合は、メニューの「学ぶ」「案件」などはこのままでも使えます。</p>
+  <p><a href="#start">目標はあとで決めて、最初の1本を出すコースから始める →</a></p>`;
 }
 
+// ---------- 最初の1本を出すコース ----------
+const startDone = () => (S.flags && S.flags.starter) || {};
+function startCard() {
+  if (!KN) return "";
+  const d = startDone(), n = KN.starter.filter((s) => d[s.id]).length, next = KN.starter.find((s) => !d[s.id]);
+  return next ? `<section class="card hero"><div class="row" style="justify-content:space-between"><h2 style="margin:0">最初の1本を出すコース</h2><span class="small muted">${n}/${KN.starter.length} 完了</span></div><p class="desc" style="margin:8px 0 12px">${n ? "次は" : "約2時間で、投稿を1本出すところまで進めます。まずは"}「${esc(next.title)}」（${next.min}分）</p><button class="btn primary" data-go="start">${n ? "続きから進める" : "コースを始める"} →</button></section>` : "";
+}
+function start() {
+  if (!KN) return `<div class="top"><div><h1>最初の1本を出すコース</h1></div></div><p class="muted">${knError ? "データを読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。" : "データを読み込んでいます…"}</p>`;
+  const d = startDone(), L = KN.starter, n = L.filter((s) => d[s.id]).length, next = L.find((s) => !d[s.id]), all = COURSES.flatMap((c) => c.lessons);
+  const left = L.filter((s) => !d[s.id]).reduce((a, s) => a + s.min, 0);
+  return `<div class="top"><div><h1>最初の1本を出すコース</h1><p>講座を全部見なくても、投稿を1本出せるように絞った7ステップです。</p></div></div>
+  <section class="card"><div class="row" style="justify-content:space-between"><strong>${n}/${L.length} 完了</strong><span class="small muted">${next ? `残りの目安 ${left}分` : "全部終わりました"}</span></div><div class="bar" style="margin-top:8px"><i style="width:${n / L.length * 100}%"></i></div>
+  ${next ? "" : `<p style="margin:12px 0 0"><strong>最初の1本、おつかれさまでした。</strong>次は、同じジャンルの別のネタで10本を目安に続けます。</p><div class="row" style="margin-top:10px"><button class="btn primary" data-go="make">次の投稿を作る</button></div>`}</section>
+  ${L.map((s, i) => `<details class="card step" ${s === next ? "open" : ""}><summary><span class="n">${d[s.id] ? "✓" : i + 1}</span><strong style="flex:1">${esc(s.title)}</strong><span class="small muted">${s.min}分</span></summary>
+    <p class="muted" style="margin:10px 0 0">${esc(s.why)}</p><ol style="padding-left:20px;margin:10px 0">${s.do.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+    <p style="margin:0 0 12px"><strong>ここまでできたら完了：</strong>${esc(s.done)}</p>
+    <div class="row"><button class="btn ${d[s.id] ? "" : "primary"}" data-go="${s.go}">${esc(s.label)}</button><button class="btn" data-start="${s.id}">${d[s.id] ? "未完了に戻す" : "✓ 完了にする"}</button></div>
+    ${s.lessons.length ? `<p class="small muted" style="margin:12px 0 4px">分からないときだけ読む</p><div class="chips">${s.lessons.map((id) => all.find((l) => l.id === id)).filter(Boolean).map((l) => `<button class="btn" data-lesson="${l.id}">${esc(l.title)}</button>`).join("")}</div>` : ""}</details>`).join("")}`;
+}
 function home() {
   const p = S.profile, st = stage(), tasks = todayTasks();
   const labels = ["土台づくり", "案件を選ぶ", "発信する", "改善する"];
@@ -249,6 +272,7 @@ function home() {
   const confirmed = sum(mrec, "confirmed"), rate = p.goal ? (confirmed ?? 0) / p.goal : 0;
   return `<div class="top"><div><h1>ホーム</h1><p>${p.niche ? esc(p.niche) + "・" : ""}${PLATFORMS[p.platform]}・1日 ${p.minutes}分</p></div><a class="btn" href="#settings">設定</a></div>
   <ol class="stages" aria-label="いまの段階">${labels.map((l, i) => `<li class="${i + 1 < st ? "done" : i + 1 === st ? "now" : ""}"><small>${i + 1 < st ? "済み" : i + 1 === st ? "いまここ" : (i + 1) + "段階目"}</small>${l}</li>`).join("")}</ol>
+  ${startCard()}
   <section class="card hero">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">今日やること</h2><span class="small muted">${done}/${tasks.length}件 完了</span></div>
     ${next ? `<p class="eyebrow" style="margin:12px 0 0">今日の1歩</p><h2>${esc(next.title)}</h2><p class="desc">${esc(next.desc)}</p>
@@ -280,8 +304,8 @@ function learn() {
     <p class="muted small" style="margin:0">${esc(c.summary)}</p>
     <ul class="lessons">${c.lessons.map((l, i) => `<li><button class="${S.progress[l.id]?.done ? "done" : ""}" data-lesson="${l.id}"><span class="n">${S.progress[l.id]?.done ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}</span><span class="small muted">${l.min}分</span></button></li>`).join("")}</ul>`; }
   if (!COURSES.length) return `<div class="top"><div><h1>学ぶ</h1></div></div><p class="muted">${coursesError ? "講座データを読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。" : "講座データを読み込んでいます…"}</p>`;
-  return `<div class="top"><div><h1>学ぶ</h1><p>8講座・57レッスン。上から順に進めるのがおすすめです。</p></div></div>
-  <div class="linkcards"><a href="#knowledge"><strong>稼げるジャンル →</strong><span>25ジャンルの報酬の目安、収入の推定、やり方</span></a></div>
+  return `<div class="top"><div><h1>学ぶ</h1><p>8講座・57レッスン。全部見なくても始められます。初めての人は「最初の1本」から進めてください。</p></div></div>
+  <div class="linkcards"><a href="#start"><strong>最初の1本を出すコース →</strong><span>約2時間・7ステップ</span></a><a href="#knowledge"><strong>稼げるジャンル →</strong><span>25ジャンルの報酬の目安、収入の推定、やり方</span></a></div>
   <div class="courses">${COURSES.map((c) => { const d = lessonsDone(c.id); return `<button data-course="${c.id}"><span class="row" style="justify-content:space-between"><strong>${c.no}. ${esc(c.title)}</strong><span class="pill ${d === c.lessons.length ? "good" : d ? "acc" : ""}">${d}/${c.lessons.length}</span></span><span class="small muted">${esc(c.summary.slice(0, 60))}…</span><span class="bar" style="height:6px"><i style="width:${d / c.lessons.length * 100}%"></i></span></button>`; }).join("")}</div>`;
 }
 function lesson() {
@@ -308,7 +332,7 @@ const FORMATS = {
   cta: "広告リンクの直前に置く一文を5案。1案30字以内。押すと何が分かるかを書く",
 };
 const typeForMedia = (m) => ({ Instagram: "ig", X: "x", ブログ: "blog", YouTube: "video", TikTok: "video" })[String(m || "").split("・")[0]] || "ig";
-const brief = () => ({ type: "ig", genre: "", idea: "", offer: "", target: "", exp: "", good: "", bad: "", fact: "", ...(S.brief || {}) });
+const brief = () => ({ type: "ig", ad: "yes", genre: "", idea: "", offer: "", target: "", exp: "", good: "", bad: "", fact: "", ...(S.brief || {}) });
 /** AIに貼る指示文。材料にないことを書かせないのが目的 */
 function buildPrompt(b) {
   const g = KN && KN.genres.find((x) => x.id === b.genre), o = S.offers.find((x) => x.id === b.offer);
@@ -334,7 +358,7 @@ ${line("公式サイトなどで確認した事実", b.fact)}
 # 守ること
 1. 材料にない体験、数字、料金、効果、口コミを作らない。足りないところは【要確認：〇〇】と書く。
 2. 体験が「なし」なら、「使ってみた」「愛用中」などと書かない。調べて分かったこととして書く。
-3. ${b.type === "cta" ? "広告リンクの前に置く文なので、内容を大げさに見せない。" : "最初に「#PR」を入れ、広告だと分かるようにする。"}
+3. ${b.type === "cta" ? "広告リンクの前に置く文なので、内容を大げさに見せない。" : b.ad === "no" ? "広告リンクは入れない。リンクへの誘導も書かない。" : "最初に「#PR」を入れ、広告だと分かるようにする。"}
 4. 気になった点も隠さずに書く。
 5. 「必ず」「絶対」「誰でも稼げる」「治る」「痩せる」など、結果を言い切る言葉を使わない。${g && g.note ? `\n6. このジャンルの注意：${g.note}` : ""}
 
@@ -351,7 +375,8 @@ function generate(type, o, target, point) {
 }
 function lint(text) {
   const out = [];
-  out.push(/#PR|広告|プロモーション/.test(text) ? ["ok", "広告であることの表記（#PR など）があります"] : ["ng", "「#PR」や「広告を含みます」の表記がありません（ステマ規制）"]);
+  if ($("g-ad")?.value === "no" && !/#PR|広告|プロモーション/.test(text)) out.push(["ok", "広告リンクなしの投稿です。リンクを入れるときは #PR を付けてください"]);
+  else out.push(/#PR|広告|プロモーション/.test(text) ? ["ok", "広告であることの表記（#PR など）があります"] : ["ng", "「#PR」や「広告を含みます」の表記がありません（ステマ規制）"]);
   const ng = ["絶対", "必ず", "100%", "確実に", "誰でも稼げる", "痩せる", "治る"].filter((w) => text.includes(w));
   out.push(ng.length ? ["ng", "言い切り・効果を保証する表現があります：" + ng.join("、")] : ["ok", "言い切り・効果保証の表現はありません"]);
   out.push(/【要確認|（(根拠資料で|正直に書く|ここに書く|[23]つ目の特徴)|^- .*：\s*$/m.test(text) ? ["ng", "未記入か【要確認】の部分が残っています。自分で確かめて書き換えてください"] : ["ok", "未記入の部分は残っていません"]);
@@ -369,7 +394,8 @@ function make() {
     <label class="f">書く内容<input id="g-idea" value="${esc(b.idea)}" placeholder="例: 届いた7食を全部食べた感想" required></label>
     <div class="chips" id="g-chips"></div>
     <div class="grid2"><label class="f">誰に向けて？<input id="g-target" value="${esc(b.target)}" placeholder="例: 一人暮らしで自炊が苦手な20代"></label>
-    <label class="f">紹介する案件<select id="g-offer"><option value="">選ばない</option>${S.offers.map((o) => `<option value="${o.id}" ${o.id === b.offer ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label></div>
+    <label class="f">紹介する案件<select id="g-offer"><option value="">選ばない</option>${S.offers.map((o) => `<option value="${o.id}" ${o.id === b.offer ? "selected" : ""}>${esc(o.name)}</option>`).join("")}</select></label>
+    <label class="f">広告リンク<select id="g-ad"><option value="yes">入れる</option><option value="no" ${b.ad === "no" ? "selected" : ""}>入れない（提携の承認前など）</option></select><span class="hint">商品の提供や報酬を受けているなら、リンクなしでも「入れる」を選んで #PR を付けます</span></label></div>
     <h2 style="margin:8px 0 0">2. 材料を書く</h2>
     <p class="small muted" style="margin:0">箇条書きや単語だけで十分です。分からないところは空欄にしてください。空欄の内容は、AIに作らせないようにします。</p>
     ${area("exp", "自分が体験したこと", "例: お試し7食を注文。届くまで4日。レンジで6分")}
@@ -384,14 +410,14 @@ function make() {
   ${S.drafts.length ? `<section class="card"><h2>保存した下書き（${S.drafts.length}件）</h2><ul class="tasks">${S.drafts.slice().reverse().map((d) => `<li><div class="t">${esc(d.title)}<small>${d.createdAt.slice(0, 10)}・${d.body.length}文字</small></div><button class="btn" data-opendraft="${d.id}">開く</button><button class="btn ghost" data-deldraft="${d.id}">削除</button></li>`).join("")}</ul></section>` : ""}`;
 }
 function bindMake() {
-  const KEYS = ["type", "genre", "idea", "offer", "target", "exp", "good", "bad", "fact"];
+  const KEYS = ["type", "ad", "genre", "idea", "offer", "target", "exp", "good", "bad", "fact"];
   const keep = () => { S.brief = Object.fromEntries(KEYS.map((k) => [k, $("g-" + k).value])); save(); return S.brief; };
   const chips = () => { const g = KN && KN.genres.find((x) => x.id === $("g-genre").value); $("g-chips").innerHTML = g ? g.ideas.map((x) => `<button type="button" class="btn">${esc(x)}</button>`).join("") : ""; $("g-chips").querySelectorAll("button").forEach((b) => b.onclick = () => { $("g-idea").value = b.textContent; keep(); }); };
-  KEYS.forEach((k) => { const el = $("g-" + k); if (k === "genre" && !KN) return; el.oninput = () => { keep(); if (k === "genre") chips(); }; });
+  KEYS.forEach((k) => { const el = $("g-" + k); if (k === "genre" && !KN) return; el.oninput = () => { keep(); if (k === "genre") chips(); if (k === "ad") runLint(); }; });
   chips();
   const show = (id) => { $(id).hidden = false; $(id).scrollIntoView({ behavior: "smooth", block: "start" }); };
   $("gen").onsubmit = (e) => { e.preventDefault(); $("g-prompt").value = buildPrompt(keep()); $("out").hidden = false; runLint(); show("g-ai"); };
-  $("g-plain").onclick = () => { const b = keep(); $("g-body").value = generate(b.type, S.offers.find((x) => x.id === b.offer), b.target.trim(), b.good.trim()); runLint(); show("out"); };
+  $("g-plain").onclick = () => { const b = keep(); $("g-body").value = generate(b.type, S.offers.find((x) => x.id === b.offer), b.target.trim(), b.good.trim()); if (b.ad === "no") $("g-body").value = $("g-body").value.replace(/^#PR\s*/, "").replace(/ #PR$/, "").replace("【この記事は広告（アフィリエイトリンク）を含みます】\n\n", ""); runLint(); show("out"); };
   $("g-copyprompt").onclick = () => copy($("g-prompt").value, $("g-prompt"));
 }
 
@@ -605,6 +631,7 @@ function bind(v) {
   v.querySelectorAll("[data-skip]").forEach((b) => b.onclick = () => setT(b.dataset.skip, "skipped"));
   v.querySelectorAll("[data-toggle]").forEach((b) => b.onclick = () => { const t = tk.find((x) => x.id === b.dataset.toggle); setT(t.id, t.status === "done" ? "todo" : "done"); });
   bindKnowledge(v);
+  v.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => { const d = { ...startDone() }; if (d[b.dataset.start]) delete d[b.dataset.start]; else { d[b.dataset.start] = true; toast("1つ進みました"); } S.flags = { ...(S.flags || {}), starter: d }; save(); render(); });
   if ($("rc")) $("rc").onsubmit = (e) => { e.preventDefault(); runRecommend(); };
   if ($("ob")) $("ob").onsubmit = (e) => { e.preventDefault(); S.profile = { goal: num("ob-goal"), minutes: num("ob-min"), platform: $("ob-pf").value, niche: $("ob-niche").value.trim(), started: todayKey() }; S.tasks = {}; save(); toast("準備ができました。今日の1歩から始めましょう"); render(); };
   if ($("st")) $("st").onsubmit = (e) => { e.preventDefault(); S.profile = { ...(S.profile || {}), goal: num("s-goal"), minutes: num("s-min"), platform: $("s-pf").value, niche: $("s-niche").value.trim(), started: $("s-start").value || todayKey() }; S.tasks = {}; save(); toast("保存しました"); render(); };

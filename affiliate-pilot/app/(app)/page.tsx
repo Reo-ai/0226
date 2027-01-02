@@ -17,6 +17,7 @@ import { roadmapView } from "@/lib/roadmap";
 import { ensureToday } from "@/lib/tasks";
 import { getUiMode } from "@/lib/ui-mode";
 import { HomeSimple } from "@/components/home-simple";
+import { STARTER, starterDone } from "@/lib/starter";
 
 /** 連続で記録した日数（今日か昨日から数える） */
 function streak(days: Set<string>, today: Date): number {
@@ -51,6 +52,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const recordStreak = streak(new Set(recentDays.map((g) => g.key)), today);
 
   if ((await getUiMode()) === "simple") {
+    const done = await starterDone();
+    const step = STARTER.find((s) => !done.has(s.id));
+    const starter = step ? { done: done.size, total: STARTER.length, title: step.title, min: step.min } : null;
     const labels = view?.roadmap.mode === "challenge30" ? ["導線づくり", "作る", "改善", "集中"] : ["土台づくり", "案件を選ぶ", "発信する", "改善する"];
     return (
       <>
@@ -59,7 +63,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <CardContent className="flex items-start gap-3 pt-5"><Sparkles className="mt-0.5 size-5 shrink-0 text-primary" /><p className="text-sm">準備ができました。「今日の1歩」から始めましょう。分からない言葉は右上の「?」か「学ぶ」で調べられます。</p></CardContent>
           </Card>
         )}
-        <HomeSimple tasks={tasks} stage={view?.phase?.no ?? 1} stageLabels={labels} confirmed={month.totals.confirmedRevenue} target={target} streak={recordStreak} dailyMinutes={profile.dailyWorkMinutes} recs={recs} />
+        <HomeSimple starter={starter} tasks={tasks} stage={view?.phase?.no ?? 1} stageLabels={labels} confirmed={month.totals.confirmedRevenue} target={target} streak={recordStreak} dailyMinutes={profile.dailyWorkMinutes} recs={recs} />
       </>
     );
   }

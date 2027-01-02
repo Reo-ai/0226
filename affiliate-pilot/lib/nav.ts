@@ -1,9 +1,10 @@
 import {
-  BookOpen, Bot, Briefcase, ChartColumn, Gauge, GraduationCap, LayoutDashboard, Map, Settings, SquarePen, Trophy, Users, Zap,
+  BookOpen, Bot, Briefcase, ChartColumn, Gauge, GraduationCap, LayoutDashboard, Flag, Map, Settings, SquarePen, Trophy, Users, Zap,
 } from "lucide-react";
 
 export const NAV = [
   { href: "/", label: "ダッシュボード", icon: LayoutDashboard },
+  { href: "/start", label: "最初の1本", icon: Flag },
   { href: "/coach", label: "AI司令塔", icon: Bot },
   { href: "/roadmap", label: "90日ロードマップ", icon: Map },
   { href: "/challenge", label: "初月5万円チャレンジ", icon: Trophy },
@@ -33,6 +34,7 @@ export const SIMPLE_NAV = [
 /** かんたん表示での各画面の呼び方（くわしい表示の名前 → 平易な名前） */
 export const SIMPLE_LABEL: Record<string, string> = {
   "/": "ホーム",
+  "/start": "最初の1本を出すコース",
   "/coach": "今日の作戦（AIに相談）",
   "/roadmap": "90日の道のり",
   "/challenge": "初月5万円チャレンジ",
@@ -50,6 +52,7 @@ export const SIMPLE_LABEL: Record<string, string> = {
 
 /** パンくず用のラベル */
 export const SEGMENT_LABEL: Record<string, string> = {
+  start: "最初の1本を出すコース",
   knowledge: "稼げるジャンル",
   recommend: "おすすめ案件を提案",
   coach: "AI司令塔",
