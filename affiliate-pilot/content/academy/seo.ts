@@ -3,26 +3,26 @@ import type { Course } from "../../lib/academy/schema";
 const GOOGLE_STARTER = {
   title: "Google 検索セントラル: SEO スターター ガイド",
   url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 const GOOGLE_HELPFUL = {
   title: "Google 検索セントラル: 有用で信頼性の高い、ユーザー第一のコンテンツの作成",
   url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 const GOOGLE_SPAM = {
   title: "Google 検索セントラル: Google ウェブ検索のスパムに関するポリシー",
   url: "https://developers.google.com/search/docs/essentials/spam-policies",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 const GOOGLE_OUTBOUND = {
   title: "Google 検索セントラル: 外部リンクの適格性を Google に伝える（rel=\"sponsored\" など）",
   url: "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 const GSC_ABOUT = {
   title: "Google Search Console について",
@@ -33,8 +33,8 @@ const GSC_ABOUT = {
 const CAA_STEMA = {
   title: "消費者庁: ステルスマーケティングに関する景品表示法の規制",
   url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 
 const course: Course = {
@@ -455,8 +455,8 @@ const course: Course = {
         {
           title: "Google 検索セントラル: Google 検索結果のタイトルリンクに影響を与える",
           url: "https://developers.google.com/search/docs/appearance/title-link",
-          verifiedAt: null,
-          status: "unverified",
+          verifiedAt: "2027-01-02",
+          status: "verified",
         },
         GOOGLE_SPAM,
       ],
@@ -730,8 +730,8 @@ const course: Course = {
         {
           title: "Google 検索セントラル: クロール可能なリンクに関するベスト プラクティス",
           url: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
-          verifiedAt: null,
-          status: "unverified",
+          verifiedAt: "2027-01-02",
+          status: "verified",
         },
         GOOGLE_STARTER,
       ],
@@ -867,8 +867,8 @@ const course: Course = {
         {
           title: "Search Console ヘルプ: 検索パフォーマンス レポート",
           url: "https://support.google.com/webmasters/answer/7576553",
-          verifiedAt: null,
-          status: "unverified",
+          verifiedAt: "2027-01-02",
+          status: "verified",
         },
         GOOGLE_STARTER,
       ],

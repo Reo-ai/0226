@@ -397,7 +397,7 @@ const course: Course = {
         { label: "収益分析センターで確認", href: "/analytics" },
       ],
       sources: [
-        { title: "消費者庁 ステルスマーケティングに関する景品表示法の規制", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: null, status: "unverified" },
+        { title: "消費者庁 ステルスマーケティングに関する景品表示法の規制", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: "2027-01-02", status: "verified" },
       ],
     },
     {

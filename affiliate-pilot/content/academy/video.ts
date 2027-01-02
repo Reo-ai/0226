@@ -550,7 +550,7 @@ const course: Course = {
         { label: "AIコンテンツ工房でタイトル案を作成", href: "/content" },
       ],
       sources: [
-        { title: "動画のサムネイルを追加する（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/72431", verifiedAt: null, status: "unverified" },
+        { title: "動画のサムネイルを追加する（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/72431", verifiedAt: "2027-01-02", status: "verified" },
         { title: "YouTube コミュニティガイドライン", url: "https://www.youtube.com/howyoutubeworks/policies/community-guidelines/", verifiedAt: null, status: "unverified" },
         { title: "TikTok サポート", url: "https://support.tiktok.com/", verifiedAt: null, status: "unverified" },
       ],
@@ -827,12 +827,12 @@ const course: Course = {
         { label: "AIコーチに表現をチェックしてもらう", href: "/coach" },
       ],
       sources: [
-        { title: "有料プロダクト プレースメント、推薦、スポンサーシップ（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/154235", verifiedAt: null, status: "unverified" },
-        { title: "YouTube パートナープログラムの概要と利用資格（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/72851", verifiedAt: null, status: "unverified" },
+        { title: "有料プロダクト プレースメント、推薦、スポンサーシップ（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/154235", verifiedAt: "2027-01-02", status: "verified" },
+        { title: "YouTube パートナープログラムの概要と利用資格（YouTube ヘルプ）", url: "https://support.google.com/youtube/answer/72851", verifiedAt: "2027-01-02", status: "verified" },
         { title: "TikTok ブランドコンテンツポリシー", url: "https://www.tiktok.com/legal/page/global/bc-policy/en", verifiedAt: null, status: "unverified" },
         { title: "TikTok コミュニティガイドライン", url: "https://www.tiktok.com/community-guidelines", verifiedAt: null, status: "unverified" },
-        { title: "ステルスマーケティングに関する景品表示法の規制（消費者庁）", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: null, status: "unverified" },
-        { title: "医薬品等の広告規制（厚生労働省）", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", verifiedAt: null, status: "unverified" },
+        { title: "ステルスマーケティングに関する景品表示法の規制（消費者庁）", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: "2027-01-02", status: "verified" },
+        { title: "医薬品等の広告規制（厚生労働省）", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", verifiedAt: "2027-01-02", status: "verified" },
       ],
     },
     // ───────────────────────── video-07

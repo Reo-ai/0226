@@ -383,7 +383,7 @@ const course: Course = {
         { label: "コンテンツを作成する", href: "/content" },
       ],
       sources: [
-        { title: "Google 検索セントラル スパムに関するポリシー", url: "https://developers.google.com/search/docs/essentials/spam-policies", verifiedAt: null, status: "unverified" },
+        { title: "Google 検索セントラル スパムに関するポリシー", url: "https://developers.google.com/search/docs/essentials/spam-policies", verifiedAt: "2027-01-02", status: "verified" },
       ],
     },
     {
@@ -523,7 +523,7 @@ const course: Course = {
         { label: "コンテンツを作成する", href: "/content" },
       ],
       sources: [
-        { title: "消費者庁 ステルスマーケティングに関する景品表示法の規制", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: null, status: "unverified" },
+        { title: "消費者庁 ステルスマーケティングに関する景品表示法の規制", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: "2027-01-02", status: "verified" },
         { title: "消費者庁 景品表示法", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/", verifiedAt: null, status: "unverified" },
         { title: "厚生労働省", url: "https://www.mhlw.go.jp/", verifiedAt: null, status: "unverified" },
       ],
@@ -774,7 +774,7 @@ const course: Course = {
         { label: "自動化センターを開く", href: "/automation" },
       ],
       sources: [
-        { title: "Google 検索セントラル スパムに関するポリシー", url: "https://developers.google.com/search/docs/essentials/spam-policies", verifiedAt: null, status: "unverified" },
+        { title: "Google 検索セントラル スパムに関するポリシー", url: "https://developers.google.com/search/docs/essentials/spam-policies", verifiedAt: "2027-01-02", status: "verified" },
       ],
     },
   ],

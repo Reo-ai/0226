@@ -949,9 +949,9 @@ const course: Course = {
       sources: [
         { title: "Xルール（X ヘルプセンター）", url: "https://help.x.com/en/rules-and-policies/x-rules", verifiedAt: null, status: "unverified" },
         { title: "Xのルールとポリシー一覧", url: "https://help.x.com/en/rules-and-policies", verifiedAt: null, status: "unverified" },
-        { title: "ステルスマーケティングに関する景品表示法の規制（消費者庁）", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: null, status: "unverified" },
+        { title: "ステルスマーケティングに関する景品表示法の規制（消費者庁）", url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/", verifiedAt: "2027-01-02", status: "verified" },
         { title: "消費者庁", url: "https://www.caa.go.jp/", verifiedAt: null, status: "unverified" },
-        { title: "医薬品等の広告規制（厚生労働省）", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", verifiedAt: null, status: "unverified" },
+        { title: "医薬品等の広告規制（厚生労働省）", url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html", verifiedAt: "2027-01-02", status: "verified" },
       ],
     },
   ],

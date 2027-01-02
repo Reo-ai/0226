@@ -21,14 +21,14 @@ const IG_CREATORS = {
 const CAA_STEMA = {
   title: "消費者庁: ステルスマーケティングに関する景品表示法の規制",
   url: "https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 const MHLW_AD = {
   title: "厚生労働省: 医薬品等の広告規制について",
   url: "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/koukokukisei/index.html",
-  verifiedAt: null,
-  status: "unverified" as const,
+  verifiedAt: "2027-01-02",
+  status: "verified" as const,
 };
 
 const course: Course = {
