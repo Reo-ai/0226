@@ -64,8 +64,9 @@ function Detail({ g, views, ctr, setViews, setCtr, back }: { g: Genre; views: st
       <Card>
         <CardHeader><CardTitle>最初の投稿ネタ</CardTitle></CardHeader>
         <CardContent>
-          <ul className="list-disc pl-5 text-sm leading-7">{g.ideas!.map((x) => <li key={x}>{x}</li>)}</ul>
-          <div className="mt-4 flex flex-wrap gap-2"><Link href="/content" className={buttonVariants()}>投稿を作る</Link><Link href="/offers" className={buttonVariants({ variant: "outline" })}>案件を登録する</Link></div>
+          <p className="mb-2 text-sm text-muted-foreground">選ぶと、ジャンルと内容が入った状態で投稿作りに進みます。</p>
+          <ul className="flex flex-col gap-2">{g.ideas!.map((x, i) => <li key={x}><Link href={`/content?genre=${g.id}&idea=${i}`} className="block rounded-lg border px-3 py-2 text-sm hover:border-primary">{x}</Link></li>)}</ul>
+          <div className="mt-4 flex flex-wrap gap-2"><Link href="/offers" className={buttonVariants({ variant: "outline" })}>案件を登録する</Link></div>
         </CardContent>
       </Card>
     </div>

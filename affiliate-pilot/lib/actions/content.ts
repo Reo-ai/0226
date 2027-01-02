@@ -18,6 +18,7 @@ const genSchema = z.object({
   contentType: z.enum(TYPE_IDS, { error: "作るものを選んでください" }),
   platform: z.union([z.literal(""), z.enum(PLATFORM_IDS)]).default(""),
   affiliateOfferId: z.string().optional(),
+  topic: z.string().trim().max(200).default(""),
   genre: z.string().trim().max(60).default(""),
   product: z.string().trim().max(120).default(""),
   target: z.string().trim().max(200).default(""),

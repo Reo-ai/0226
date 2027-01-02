@@ -2,6 +2,7 @@ import { AlertTriangle, Download, Trash2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
+import { externalPrompt, ideaPreset } from "@/lib/ai-brief";
 import { BodyEditor } from "@/components/content/body-editor";
 import { CopyButton } from "@/components/copy-button";
 import { PageHeader } from "@/components/page-header";
@@ -20,7 +21,7 @@ import { lintContent } from "@/lib/content";
 import { prisma } from "@/lib/db";
 import { fmtDateTime } from "@/lib/format";
 import { requireProfile } from "@/lib/profile";
-import { contentChecksSchema, parseJson } from "@/lib/schemas";
+import { contentChecksSchema, contentInputsSchema, parseJson } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 import { z } from "zod";
 
@@ -43,7 +44,8 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
   const lint = current ? lintContent(`${current.title}\n${current.body}\n${current.cta}`) : null;
   const video = current?.videoResult ? parseJson(videoResultSchema, current.videoResult, {}) : null;
   const ai = await activeProvider();
-  const defaultType = CONTENT_TYPES.find((c) => c.platform === profile.platforms[0])?.id ?? "blog_outline";
+  const preset = ideaPreset(sp.genre, sp.idea);
+  const defaultType = preset?.contentType ?? CONTENT_TYPES.find((c) => c.platform === profile.platforms[0])?.id ?? "blog_outline";
 
   return (
     <>
@@ -65,6 +67,12 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
             <CardContent>
               {sp.warn && <ErrorNote className="mb-3" message={sp.warn} />}
               {current.generatedBy === "template" && <p className="mb-3 rounded-lg bg-muted p-3 text-sm">AIに接続していないため、穴埋めテンプレートで作りました。【】の部分を自分の言葉と、確認した事実で埋めてください。</p>}
+              {current.generatedBy === "template" && (
+                <div className="mb-3 flex flex-wrap items-center gap-3 rounded-lg border border-primary/40 p-3 text-sm">
+                  <p className="min-w-0 flex-1">ClaudeやChatGPTに書いてもらう場合は、指示文をコピーして貼り、返ってきた文章を下の本文に入れてください。</p>
+                  <CopyButton text={externalPrompt(current.contentType, parseJson(contentInputsSchema, current.inputs, contentInputsSchema.parse({})), current.offer)} label="AIへの指示文をコピー" size="default" />
+                </div>
+              )}
               <ActionForm action={saveDraft}>
                 <input type="hidden" name="id" value={current.id} />
                 <Field label="タイトル" htmlFor="d-title"><Input id="d-title" name="title" defaultValue={current.title} required maxLength={120} /></Field>
@@ -168,6 +176,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
               <Field label="紹介する案件" htmlFor="g-offer" hint="案件を選ぶと、商品名とジャンルは自動で入ります">
                 <Select id="g-offer" name="affiliateOfferId" defaultValue={sp.offer ?? ""}><option value="">選ばない</option>{offers.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</Select>
               </Field>
+              <Field label="書く内容" htmlFor="g-topic"><Input id="g-topic" name="topic" maxLength={200} defaultValue={preset?.topic ?? ""} placeholder="例: 届いた7食を全部食べた感想" /></Field>
               <Field label="ターゲット（誰に向けて？）" htmlFor="g-target"><Input id="g-target" name="target" placeholder="例: 在宅勤務で運動不足の30代" /></Field>
               <details className="rounded-lg border p-3">
                 <summary className="cursor-pointer text-sm font-medium">くわしく指定する（商品名・キーワード・文体・根拠資料など）</summary>
@@ -175,7 +184,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                   <Field label="媒体（CTA文案のとき）" htmlFor="g-platform" className="sm:col-span-2">
                     <Select id="g-platform" name="platform" defaultValue=""><option value="">種類に合わせる</option>{PLATFORMS.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</Select>
                   </Field>
-                  <Field label="ジャンル" htmlFor="g-genre"><Input id="g-genre" name="genre" defaultValue={profile.niche} /></Field>
+                  <Field label="ジャンル" htmlFor="g-genre"><Input id="g-genre" name="genre" defaultValue={preset?.genre ?? profile.niche} /></Field>
                   <Field label="商品（案件を選ばないとき）" htmlFor="g-product"><Input id="g-product" name="product" /></Field>
                   <Field label="キーワード" htmlFor="g-kw"><Input id="g-kw" name="keywords" placeholder="例: 宅トレ 初心者" /></Field>
                   <Field label="文体" htmlFor="g-tone"><Input id="g-tone" name="tone" placeholder="例: やさしい・友だち口調" /></Field>

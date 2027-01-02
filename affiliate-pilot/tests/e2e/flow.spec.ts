@@ -287,3 +287,13 @@ test("稼げるジャンル：推定とやり方を見て、数字を変える�
   await page.getByRole("button", { name: "ジャンル一覧へ戻る" }).click();
   await expect(page.getByRole("heading", { name: "はじめは避ける" })).toBeVisible();
 });
+
+test("稼げるジャンルのネタから投稿作りへ引き継ぎ、AIへの指示文を作れる", async ({ page }) => {
+  await page.goto("/knowledge");
+  await page.getByRole("button", { name: /^宅食・冷凍弁当/ }).click();
+  await page.getByRole("link", { name: "届いた7食を全部食べた感想" }).click();
+  await expect(page.getByLabel("書く内容")).toHaveValue("届いた7食を全部食べた感想");
+  await expect(page.getByLabel("作るもの")).toHaveValue("instagram_post");
+  await page.getByRole("button", { name: "下書きを作る" }).click();
+  await expect(page.getByRole("button", { name: "AIへの指示文をコピー" })).toBeVisible();
+});

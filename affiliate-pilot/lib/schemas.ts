@@ -45,6 +45,7 @@ export const contentChecksSchema = z.object({
 export type ContentChecks = z.infer<typeof contentChecksSchema>;
 
 export const contentInputsSchema = z.object({
+  topic: z.string().default(""),
   genre: z.string().default(""),
   product: z.string().default(""),
   target: z.string().default(""),

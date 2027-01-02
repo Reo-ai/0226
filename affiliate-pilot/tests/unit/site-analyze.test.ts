@@ -1,5 +1,6 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { classify, detectAffiliateLinks, detectPlatform, extractFromHtml, extractedFromText, recommend } from "@/lib/site-analyze";
+import { classify, countKeyword, GENRES, detectAffiliateLinks, detectPlatform, extractFromHtml, extractedFromText, recommend } from "@/lib/site-analyze";
 
 describe("site-analyze", () => {
   it("URLから媒体を判定する", () => {
@@ -40,5 +41,16 @@ describe("site-analyze", () => {
     const r = recommend(extractedFromText("コスメ"), "instagram");
     expect(r.confidence).toBe("low");
     expect(r.notes.length).toBeGreaterThan(0);
+  });
+
+  it("短い語は、別の言葉の一部に当たらない", () => {
+    expect(countKeyword("日本の本を読む本当の話", "本")).toBe(1);
+    expect(countKeyword("email と ai と aiツール", "ai")).toBe(2);
+    expect(classify({ body: "日本の会社で働いています。毎日メールを書きます。" })).toEqual([]);
+  });
+
+  it("ブラウザ版の判定語が同じ内容になっている", () => {
+    const m = readFileSync("web/index.html", "utf8").match(/const GENRES = (\[.*?\]);\n/);
+    expect(JSON.parse(m![1])).toEqual(JSON.parse(JSON.stringify(GENRES)));
   });
 });
