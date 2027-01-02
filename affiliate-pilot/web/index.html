@@ -208,8 +208,16 @@ function askRestore(d) { pending = d; go("settings"); setTimeout(() => $("restor
 function applyRestore(d) { try { localStorage.setItem(KEY + "-prev", JSON.stringify(S)); } catch (e) {} S = d; pending = null; save(); }
 const hasPrev = () => { try { return !!localStorage.getItem(KEY + "-prev"); } catch (e) { return false; } };
 const backupDue = () => hasData() && (!S.flags?.backupAt || S.flags.backupAt <= addDays(todayKey(), -7));
-function downloadFile(name, text, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-function backupFile() { const { tasks, ...rest } = S; downloadFile(`affiliate-pilot-${todayKey()}.json`, JSON.stringify(rest), "application/json"); S.flags = { ...(S.flags || {}), backupAt: todayKey() }; save(); toast("ファイルに保存しました"); render(); }
+/** ファイルを渡せたら true。claude.ai のページでは専用の保存機能を使い、使えないときは false */
+async function downloadFile(name, text, type) {
+  const data = new Blob([text], { type });
+  if (window.claude && typeof window.claude.use === "function") {
+    try { const d = await window.claude.use("downloads"); if (!d) return false; await d.save({ filename: name, data }); return true; } catch (e) { return false; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(data); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return true;
+}
+const noFile = "ファイルを保存できませんでした。設定の「文字列で移す」を使ってください";
+async function backupFile() { const { tasks, ...rest } = S; if (!await downloadFile(`affiliate-pilot-${todayKey()}.json`, JSON.stringify(rest), "application/json")) return toast(noFile); S.flags = { ...(S.flags || {}), backupAt: todayKey() }; save(); toast("ファイルに保存しました"); render(); }
 /** 作業した日を残す（連続日数の計算用） */
 const markDay = () => { S.days = { ...(S.days || {}), [todayKey()]: true }; };
 function streakDays() { const d = S.days || {}; let k = d[todayKey()] ? todayKey() : addDays(todayKey(), -1), n = 0; while (d[k]) { n++; k = addDays(k, -1); } return n; }
@@ -922,7 +930,7 @@ function bind(v) {
     if ($("bk-link")) $("bk-link").onclick = async () => { try { const u = location.href.split("#")[0] + "#import=" + await packState(); if (u.length > 30000) return toast("データが多いため、ファイルを使ってください"); copy(u); } catch (e) { toast("このブラウザではリンクを作れません。ファイルを使ってください"); } };
     if ($("rs-yes")) { $("rs-yes").onclick = () => { applyRestore(pending); toast("読み込みました"); go("home"); }; $("rs-no").onclick = () => { pending = null; render(); }; }
     if ($("bk-prev")) $("bk-prev").onclick = () => { try { askRestore(cleanState(JSON.parse(localStorage.getItem(KEY + "-prev")))); } catch (e) { toast("1つ前のデータを読めませんでした"); } };
-    $("cal").onclick = () => { const [h, m] = ($("cal-time").value || "20:00").split(":"), z = (k) => k.replace(/-/g, ""), st = todayKey(); downloadFile("affiliate-pilot.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Affiliate Pilot//JA", "BEGIN:VEVENT", "UID:" + uid() + "@affiliate-pilot", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), `DTSTART:${z(st)}T${h}${m}00`, "DURATION:PT15M", "RRULE:FREQ=DAILY;COUNT=90", "SUMMARY:アフィリエイトの作業（15分だけでOK）", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:今日の1歩", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"), "text/calendar"); toast("カレンダー用のファイルを作りました"); };
+    $("cal").onclick = async () => { const [h, m] = ($("cal-time").value || "20:00").split(":"), z = (k) => k.replace(/-/g, ""), st = todayKey(); const made = await downloadFile("affiliate-pilot.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Affiliate Pilot//JA", "BEGIN:VEVENT", "UID:" + uid() + "@affiliate-pilot", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, ""), `DTSTART:${z(st)}T${h}${m}00`, "DURATION:PT15M", "RRULE:FREQ=DAILY;COUNT=90", "SUMMARY:アフィリエイトの作業（15分だけでOK）", "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:今日の1歩", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR", ""].join("\r\n"), "text/calendar"); toast(made ? "カレンダー用のファイルを作りました" : "ファイルを保存できませんでした"); };
     $("reset1").onclick = () => { $("reset2").hidden = false; }; $("reset4").onclick = () => { $("reset2").hidden = true; }; $("reset3").onclick = () => { S = emptyState(); try { localStorage.removeItem(KEY + "-prev"); } catch (e) {} save(); toast("削除しました"); go("home"); }; }
 }
 function runLint() { if (!$("g-body").value.trim()) { $("lint").innerHTML = ""; return; } $("lint").innerHTML = lint($("g-body").value).map(([c, m]) => `<li class="${c}">${c === "ok" ? "✓" : "！"} ${esc(m)}</li>`).join(""); }
