@@ -58,6 +58,10 @@ function Detail({ g, views, ctr, setViews, setCtr, back }: { g: Genre; views: st
         </CardContent>
       </Card>
       <Card>
+        <CardHeader><CardTitle>おすすめの案件</CardTitle><CardDescription>募集中かどうかと最新の報酬は、ASPで確認してください。</CardDescription></CardHeader>
+        <CardContent><ol className="flex list-decimal flex-col gap-2 pl-5 text-sm">{g.picks!.map(([name, action, word]) => <li key={name}><strong>{name}</strong><br /><span className="text-muted-foreground">成果になる行動：{action}／探す言葉：{word}</span></li>)}</ol></CardContent>
+      </Card>
+      <Card>
         <CardHeader><CardTitle>やり方</CardTitle><CardDescription>{g.how}</CardDescription></CardHeader>
         <CardContent><ol className="list-decimal pl-5 text-sm leading-7">{g.steps!.map((x) => <li key={x}>{x}</li>)}</ol></CardContent>
       </Card>

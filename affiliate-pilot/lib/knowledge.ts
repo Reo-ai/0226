@@ -3,7 +3,7 @@ import data from "@/web/knowledge.json";
 /** ジャンル調査データ。ブラウザ版（web/）と同じファイルを使う */
 export type Genre = {
   name: string; tier: "start" | "exp" | "avoid"; min: number | null; max: number | null; condition: string; why: string; how: string; note: string; sources: string[];
-  id?: string; bestMedia?: string; steps?: string[]; ideas?: string[]; estimate?: { unit: number; cvr: number[]; approval: number };
+  id?: string; bestMedia?: string; steps?: string[]; ideas?: string[]; picks?: string[][]; estimate?: { unit: number; cvr: number[]; approval: number };
 };
 export const KNOWLEDGE = data;
 export const GENRE_LIST = data.genres as Genre[];
