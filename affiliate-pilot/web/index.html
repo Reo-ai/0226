@@ -411,7 +411,7 @@ function bindPlan(v) {
 // ---------- 持ち札（複数のサイト・SNSをまとめて見る） ----------
 const assets = () => S.assets || [];
 const numJ = (x) => x == null ? "—" : x.toLocaleString("ja-JP");
-let assetEdit = null;
+let syncNote = "", assetEdit = null;
 /** 目標までの倍率と、止まっている所を出す。率が分からない所は仮の数字（押される2%・成約1%・承認70%・1件3,000円） */
 function assetCalc(a) {
   const own = a.views >= 1000 && a.clicks > 0 && a.clicks <= a.views, ctr = own ? a.clicks / a.views * 100 : 2, cvr = a.cvr || 1, appr = a.appr || 70, unit = a.unit || 3000;
@@ -439,7 +439,7 @@ function assetCard(a) {
 }
 function assetsView() {
   const L = assets(), goal = L.reduce((t, a) => t + (a.goal || 0), 0), e = assetEdit && (L.find((a) => a.id === assetEdit) || {}), f = (id, label, v, ph = "") => `<label class="f">${label}<input id="${id}" type="number" min="0" step="any" inputmode="decimal" value="${v ?? ""}" placeholder="${ph}"></label>`, sel = (id, label, o, v) => `<label class="f">${label}<select id="${id}">${Object.entries(o).map(([k, t]) => `<option value="${k}" ${k === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
-  return `<div class="top"><div><h1>持ち札</h1><p>持っているサイトやSNSごとに、目標までの距離と止まっている所を出します。</p></div></div>
+  return `<div class="top"><div><h1>持ち札</h1><p>持っているサイトやSNSごとに、目標までの距離と止まっている所を出します。</p>${syncNote ? `<p class="small muted" id="sync-note">${esc(syncNote)}</p>` : ""}</div></div>
   ${goal ? `<section class="card"><p class="small muted" style="margin:0">目標の合計</p><strong style="font-size:26px">月${yen(goal)}</strong><p class="small muted" style="margin:4px 0 0">いくつも同時に進めると時間が分かれます。まず1つで成果1件を出してから広げます。</p></section>` : ""}
   ${L.map(assetCard).join("")}
   ${e ? `<section class="card" id="as-form"><h2>${e.id ? "数字を直す" : "持ち札を足す"}</h2><form id="asset-form"><label class="f">名前<input id="as-name" required maxlength="60" value="${esc(e.name || "")}" placeholder="例：ギターのブログ"></label>
@@ -1009,7 +1009,49 @@ function runLint() { if (!$("g-body").value.trim()) { $("lint").innerHTML = ""; 
 let pop;
 function showTerm(btn, e) { e.stopPropagation(); if (pop) pop.remove(); const [t, d] = TERMS[btn.dataset.term]; pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("role", "dialog"); pop.innerHTML = `<strong>${t}</strong><br>${d}`; document.body.appendChild(pop); const r = btn.getBoundingClientRect(); pop.style.left = Math.max(8, Math.min(window.innerWidth - pop.offsetWidth - 8, r.left)) + "px"; pop.style.top = (r.bottom + 6) + "px"; }
 document.addEventListener("click", () => { if (pop) { pop.remove(); pop = null; } });
+// ---------- Addnessの表から数字を自動で読む（claude.ai のページだけ。読むタスクの番号は build-artifact.mjs が入れる） ----------
+const SYNC_GOAL = "";
+/** 「名前｜媒体｜目標｜見られた数｜クリック｜1件の報酬｜成約率｜承認率｜数えた日」の表を読む。「—」は不明なので、今の値を残す */
+function readNumbers(md) {
+  const n = (s) => { const t = (s || "").replace(/[,，円回%％\s]/g, ""); return /^\d+(\.\d+)?$/.test(t) ? Number(t) : null; };
+  const rows = String(md).split("\n").filter((l) => l.trim().startsWith("|")).map((l) => l.trim().replace(/^\||\|$/g, "").split("|").map((x) => x.trim()));
+  const from = rows.findIndex((r) => r[0] === "名前" && r[3] === "見られた数" && r.length === 9);
+  if (from < 0) return [];
+  const out = [];
+  for (const r of rows.slice(from + 1)) {
+    if (/^:?-+:?$/.test(r[0])) continue;
+    if (r.length !== 9 || !r[0]) break;
+    const cvr = n(r[6]), appr = n(r[7]);
+    out.push({ name: r[0].slice(0, 60), platform: Object.keys(PLATFORMS).find((k) => PLATFORMS[k] === r[1]) || "blog", goal: n(r[2]), views: n(r[3]), clicks: n(r[4]), unit: n(r[5]), cvr: cvr > 0 && cvr <= 100 ? cvr : null, appr: appr > 0 && appr <= 100 ? appr : null, date: /^\d{4}-\d{2}-\d{2}$/.test(r[8]) ? r[8] : "" });
+  }
+  return out;
+}
+function applyNumbers(list) {
+  S.assets = assets().slice();
+  for (const x of list) {
+    const { date, ...v } = x, i = S.assets.findIndex((a) => a.name === x.name);
+    if (i < 0) { if (S.assets.length < 20) S.assets.push(cleanAssets([{ ...v, asp: "ok" }])[0]); continue; }
+    const a = { ...S.assets[i] };
+    for (const k of ["goal", "views", "clicks", "unit", "cvr", "appr"]) if (v[k] !== null) a[k] = v[k];
+    S.assets[i] = a;
+  }
+  save();
+}
+async function syncNumbers() {
+  if (!SYNC_GOAL || !window.claude || !window.claude.use) return;
+  try {
+    const mcp = await window.claude.use("mcp"); if (!mcp) { syncNote = "Addnessにつながらないため、前の数字を表示しています"; return; }
+    const r = await mcp.callTool("Addness", "goals_read", { ids: [SYNC_GOAL], include: ["body"] });
+    let d = r.payload; if (typeof d === "string") d = JSON.parse(d);
+    const list = readNumbers(d.goals[0].body); if (!list.length) throw new Error("表がありません");
+    applyNumbers(list);
+    syncNote = "Addnessから自動で読みました（" + list.map((x) => x.date).filter(Boolean).sort()[0]?.slice(5).replace("-", "/") + "時点の数字）";
+  } catch (e) { syncNote = "Addnessの数字を読めませんでした。前の数字を表示しています"; }
+  finally { if (["home", "assets"].includes(route) && !assetEdit && !document.querySelector("#ob")) render(); }
+}
+
 render();
+syncNumbers();
 })();
 </script>
 
