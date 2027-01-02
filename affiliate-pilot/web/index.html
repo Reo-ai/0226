@@ -145,7 +145,7 @@ const COURSES_URL = "./courses.json";
 let coursesError = false;
 fetch(COURSES_URL).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { COURSES = d; if (route === "learn" || route === "lesson") render(); }).catch(() => { coursesError = true; if (route === "learn") render(); });
 let KN = null, knError = false;
-fetch(COURSES_URL.replace("courses.json", "knowledge.json")).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { KN = d; if (["knowledge", "make", "start", "home", "learn"].includes(route) && !document.querySelector("#ob")) render(); }).catch(() => { knError = true; if (route === "knowledge" || route === "start") render(); });
+fetch(COURSES_URL.replace("courses.json", "knowledge.json")).then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((d) => { KN = d; if (["knowledge", "make", "start", "home", "learn", "plan"].includes(route) && !document.querySelector("#ob")) render(); }).catch(() => { knError = true; if (route === "knowledge" || route === "start") render(); });
 const PLATFORMS = { blog: "ブログ", instagram: "Instagram", x: "X（旧Twitter）", tiktok: "TikTok", youtube: "YouTube" };
 const OFFER_STATUS = { candidate: "候補", applied: "申請中", approved: "提携済み", rejected: "否認", paused: "停止" };
 const ASPS = ["A8.net", "もしもアフィリエイト", "afb（アフィb）", "バリューコマース", "アクセストレード", "Amazonアソシエイト", "楽天アフィリエイト", "その他"];
@@ -178,7 +178,7 @@ const ratio = (a, b) => (a == null || b == null || b === 0) ? null : a / b;
 function stage() {
   if (!S.profile) return 1;
   const days = Math.floor((new Date(todayKey() + "T00:00:00") - new Date(S.profile.started + "T00:00:00")) / 86400000);
-  return days < 14 ? 1 : days < 30 ? 2 : days < 60 ? 3 : 4;
+  return days < 14 ? 1 : days < 28 ? 2 : days < 56 ? 3 : 4;
 }
 function lessonsDone(courseId) { const c = COURSES.find((x) => x.id === courseId); return c ? c.lessons.filter((l) => S.progress[l.id]?.done).length : 0; }
 function buildTasks() {
@@ -206,8 +206,8 @@ function todayTasks() {
 }
 
 // ---------- 画面 ----------
-const NAV = [["home", "ホーム"], ["start", "最初の1本"], ["learn", "学ぶ"], ["knowledge", "稼げるジャンル"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
-const ICON = { start: "M5 21V4m0 1h13l-3 4 3 4H5", home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", knowledge: "M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4zM12 6v14", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
+const NAV = [["home", "ホーム"], ["plan", "90日プラン"], ["start", "最初の1本"], ["learn", "学ぶ"], ["knowledge", "稼げるジャンル"], ["make", "投稿を作る"], ["record", "成果を記録"], ["offers", "案件"], ["recommend", "おすすめ案件"], ["settings", "設定"]];
+const ICON = { plan: "M4 5h16v15H4zM4 10h16M8 3v4m8-4v4", start: "M5 21V4m0 1h13l-3 4 3 4H5", home: "M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z", learn: "M12 3l10 5-10 5L2 8l10-5zm-6 9v4c0 1 3 3 6 3s6-2 6-3v-4", make: "M4 20h4l10-10-4-4L4 16v4zm10-14l4 4", record: "M4 20V10m6 10V4m6 16v-7", knowledge: "M4 5h6a3 3 0 012 1 3 3 0 012-1h6v14h-6a3 3 0 00-2 1 3 3 0 00-2-1H4zM12 6v14", offers: "M3 7h18v12H3zM3 11h18M8 7V5h8v2", recommend: "M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3zm6 10l.9 2.1L21 16l-2.1.9L18 19l-.9-2.1L15 16l2.1-.9L18 13zM5 14l.7 1.6L7.5 16l-1.8.7L5 18.5l-.7-1.8L2.5 16l1.8-.4L5 14z", settings: "M12 8a4 4 0 100 8 4 4 0 000-8zm8 4l2-1-1-3-2 0-1-2 1-2-2-2-2 1-2-1 0-2H9l0 2-2 1-2-1-2 2 1 2-1 2-2 0-1 3 2 1 0 2-1 2 2 2 2-1 2 1 0 2h6l0-2 2-1 2 1 2-2-1-2 1-2 2 0 1-3-2-1z" };
 const svg = (k) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
 let route = "home", sub = null, moving = false;
 function nav() {
@@ -215,7 +215,7 @@ function nav() {
   document.getElementById("sidenav").innerHTML = `<div class="brand"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M16 5 L20 16 L16 27 L12 16 Z" fill="var(--accent)"/><path d="M5 16 L16 12 L27 16 L16 20 Z" fill="currentColor" opacity=".9"/></svg><span>Affiliate Pilot<small>かんたん版・ブラウザで動く</small></span></div>`
     + NAV.map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l}</a>`).join("")
     + `<div class="foot">データはこのブラウザの中にだけ保存されます</div>`;
-  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings" && k !== "knowledge" && k !== "start").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
+  document.getElementById("bottomnav").innerHTML = NAV.filter(([k]) => k !== "settings" && k !== "knowledge" && k !== "start" && k !== "plan").map(([k, l]) => `<a href="#${k}" ${cur === k ? 'aria-current="page"' : ""}>${svg(k)}${l.replace("投稿を作る", "作る").replace("成果を記録", "記録").replace("おすすめ案件", "提案")}</a>`).join("");
 }
 function go(r, s) { sub = s ?? null; if (location.hash !== "#" + r) { moving = true; location.hash = r; } else render(); }
 function render() {
@@ -223,7 +223,7 @@ function render() {
   nav();
   const v = document.getElementById("view");
   if (!S.profile && route === "home") { v.innerHTML = onboarding(); bind(v); window.scrollTo(0, 0); return; }
-  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView, knowledge, start }[route]();
+  v.innerHTML = { home, learn, lesson, make, record, offers, settings, recommend: recommendView, knowledge, start, plan }[route]();
   bind(v); window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", () => { if (!moving) sub = null; moving = false; render(); });
@@ -242,6 +242,63 @@ function onboarding() {
   </form>
   <p class="small muted">このブラウザ版は、入力したデータをあなたのブラウザの中にだけ保存します。別の端末には引き継がれません。先に中身を見たい場合は、メニューの「学ぶ」「案件」などはこのままでも使えます。</p>
   <p><a href="#start">目標はあとで決めて、最初の1本を出すコースから始める →</a></p>`;
+}
+
+// ---------- 90日プラン（目標・時間・媒体・ジャンルから決まった計算で作る） ----------
+const POST_MIN = { blog: 120, instagram: 60, x: 20, tiktok: 90, youtube: 180 };
+const PHASES = ["土台づくり", "案件を選ぶ", "発信する", "改善する"];
+/** 1週間に作れる本数。作業は週6日、そのうち6割を制作に使う前提 */
+const postsPerWeek = (p) => Math.min(p.platform === "x" ? 14 : 7, Math.max(1, Math.floor(p.minutes * 6 * 0.6 / (POST_MIN[p.platform] || 60))));
+/** 入力したジャンルに近い調査データを選ぶ。分からなければ空 */
+function planGenre(p) {
+  if (p.planGenre != null && p.planFor === p.niche) return p.planGenre;
+  const n = (p.niche || "").trim(); if (!n || !KN) return "";
+  const hit = KN.genres.find((g) => g.id && (g.name.includes(n) || n.includes(g.name.split(/[・（]/)[0])));
+  if (hit) return hit.id;
+  if (/作曲|DTM|音楽|楽器|ギター|ピアノ|ベース|ドラム|歌/i.test(n)) return "hobby";
+  const c = classify({ body: n })[0]; return (c && GUIDE[c.id]) || "";
+}
+function planWeeks(p) {
+  const n = postsPerWeek(p), blog = p.platform === "blog", it = blog ? "記事" : p.platform === "tiktok" || p.platform === "youtube" ? "動画" : "投稿", pf = PLATFORMS[p.platform];
+  const half = Math.max(1, Math.ceil(n / 2)), make = (k) => [`${it}を${k}本出す`, "make"], rec = ["1週間分の数字を記録する", "record"];
+  return [
+    [["誰に、何を発信するかを1文で決める", "start"], [blog ? "ブログを用意し、自己紹介のページを作る" : `${pf}のアカウントとプロフィールを整える`, "start"], ["ASPに1社登録する", "offers"]],
+    [["案件の候補を3件登録し、条件を見比べる", "offers"], ["1件に提携を申請する", "offers"], [`最初の${it}を1本出す`, "start"]],
+    [[`${it}のネタを10個書き出す`, "knowledge"], make(half), ["申請の結果を確かめ、承認されたら広告リンクを取る", "offers"]],
+    [make(n), rec, ["反応が多かったネタを1つ選ぶ", "record"]],
+    [make(n), [`商品を2つ以上比べる${it}を1本入れる`, "make"], rec],
+    [make(n), ["広告リンクの前の一文を3本分直す", "make"], rec],
+    [make(n), ["反応がよかったネタの続きを1本入れる", "make"], rec],
+    [make(n), ["ここまでの数字を見て、反応がない案件を1つ入れ替える", "offers"], rec],
+    [make(half), [`表示が多いのにクリックが少ない${it}を、3本まで直す`, "make"], rec],
+    [make(half), ["クリックがあるのに成果がない案件の、成果条件と紹介内容を見直す", "offers"], rec],
+    [make(n), ["いちばん伸びた切り口だけに絞る", "record"], rec],
+    [make(half), ["1件の報酬がもっと高い案件を1つ加える", "offers"], rec],
+    [make(half), rec, ["90日の結果をまとめ、次の目標を決める", "settings"]],
+  ].map((t, i) => ({ no: i + 1, phase: i < 2 ? 0 : i < 4 ? 1 : i < 8 ? 2 : 3, from: addDays(p.started, i * 7), to: addDays(p.started, Math.min(i * 7 + 6, 89)), tasks: t }));
+}
+const mdDate = (k) => `${Number(k.slice(5, 7))}/${Number(k.slice(8))}`;
+function plan() {
+  const p = S.profile, head = (x) => `<div class="top"><div><h1>90日プラン</h1><p>${x}</p></div>${p ? '<button class="btn" data-go="settings">目標を変える</button>' : ""}</div>`;
+  if (!p) return head("目標を決めると、13週間の予定を作ります。") + `<section class="card"><p style="margin:0 0 12px">まだ目標が決まっていません。</p><button class="btn primary" data-go="home">目標を決める</button></section>`;
+  const weeks = planWeeks(p), day = Math.round((new Date(todayKey() + "T00:00:00") - new Date(p.started + "T00:00:00")) / 86400000) + 1, cur = Math.min(13, Math.max(1, Math.ceil(day / 7)));
+  const d = (S.flags && S.flags.plan) || {}, total = weeks.reduce((a, w) => a + w.tasks.length, 0), done = weeks.reduce((a, w) => a + w.tasks.filter((_, i) => d[w.no + "-" + i]).length, 0);
+  const gid = planGenre(p), g = KN && KN.genres.find((x) => x.id === gid), e = g ? g.estimate : { unit: 3000, cvr: [1, 2, 3], approval: 70 };
+  const ctr = 2, cvr = e.cvr[1], views = needViews(p.goal, ctr, cvr, e.approval, e.unit), conv = Math.ceil(p.goal / e.unit / (e.approval / 100)), ok = Math.ceil(p.goal / e.unit);
+  const num3 = (x) => x.toLocaleString("ja-JP");
+  return head(`${p.niche ? esc(p.niche) + "・" : ""}${PLATFORMS[p.platform]}・1日 ${p.minutes}分・${mdDate(p.started)}〜${mdDate(addDays(p.started, 89))}`) + `
+  <section class="card"><div class="row" style="justify-content:space-between"><strong>${day < 1 ? "開始前" : day > 90 ? "90日が終わりました" : `${day}日目・第${cur}週`}</strong><span class="small muted">${done}/${total} 完了</span></div><div class="bar" style="margin-top:8px"><i style="width:${done / total * 100}%"></i></div>
+    <p class="small muted" style="margin:10px 0 0">今の時間だと、1週間に${postsPerWeek(p)}本が目安です（${PLATFORMS[p.platform]}1本 約${POST_MIN[p.platform]}分で計算）。</p></section>
+  <section class="card"><h2>月${yen(p.goal)}に必要な数</h2>
+    <label class="f" style="max-width:420px">計算に使うジャンル<select id="p-genre"><option value="">仮の数字で計算する（1件 3,000円）</option>${KN ? KN.genres.filter((x) => x.id).map((x) => `<option value="${x.id}" ${x.id === gid ? "selected" : ""}>${esc(x.name)}</option>`).join("") : ""}</select></label>
+    <div class="kpi" style="margin-top:12px"><div><span>表示回数</span><strong>${num3(views)}</strong><em>1か月に</em></div><div><span>クリック</span><strong>${num3(Math.ceil(views * ctr / 100))}</strong><em>クリック率 ${ctr}%</em></div><div><span>発生する成果</span><strong>${num3(conv)}件</strong><em>成約率 ${cvr}%</em></div><div><span>承認される成果</span><strong>${num3(ok)}件</strong><em>1件 ${yen(e.unit)}・承認率 ${e.approval}%</em></div></div>
+    ${views > 100000 ? `<div class="note" style="margin-top:12px"><strong>この条件だけで届くのは大変です。</strong>1件の報酬が小さいためです。${gid === "hobby" ? "道具の紹介に加えて、オンライン講座や教室など、1件の報酬が高い案件がないかASPで探してください。" : "1件の報酬がもっと高い案件も組み合わせてください。"}</div>` : ""}
+    <p class="small muted" style="margin:10px 0 0">仮の割合による計算で、90日後の収入を約束するものではありません。自分の数字が出たら、そちらを優先してください。</p></section>
+  ${PHASES.map((ph, pi) => `<h2 style="margin:10px 0 0">${pi + 1}. ${ph}</h2>` + weeks.filter((w) => w.phase === pi).map((w) => { const c = w.tasks.filter((_, i) => d[w.no + "-" + i]).length; return `<details class="card step" ${w.no === cur ? "open" : ""}><summary><span class="n">${c === w.tasks.length ? "✓" : w.no}</span><strong style="flex:1">第${w.no}週${w.no === cur && day >= 1 && day <= 90 ? "（今週）" : ""}</strong><span class="small muted">${mdDate(w.from)}〜${mdDate(w.to)}・${c}/${w.tasks.length}</span></summary><ul class="tasks" style="margin-top:12px">${w.tasks.map(([t, to], i) => { const id = w.no + "-" + i; return `<li class="${d[id] ? "done" : ""}"><button data-plan="${id}" aria-label="${esc(t)}を${d[id] ? "未完了に戻す" : "完了にする"}">${d[id] ? "☑" : "☐"}</button><div class="t">${esc(t)}</div><a href="#${to}" class="small">開く</a></li>`; }).join("")}</ul></details>`; }).join("")).join("")}`;
+}
+function bindPlan(v) {
+  v.querySelectorAll("[data-plan]").forEach((b) => b.onclick = () => { const d = { ...((S.flags && S.flags.plan) || {}) }, k = b.dataset.plan; if (d[k]) delete d[k]; else d[k] = true; S.flags = { ...(S.flags || {}), plan: d }; save(); const y = window.scrollY, open = [...v.querySelectorAll("details")].map((x) => x.open); render(); document.querySelectorAll("#view details").forEach((x, i) => { x.open = open[i]; }); window.scrollTo(0, y); });
+  if ($("p-genre")) $("p-genre").onchange = () => { S.profile.planGenre = $("p-genre").value; S.profile.planFor = S.profile.niche; save(); const y = window.scrollY; render(); window.scrollTo(0, y); };
 }
 
 // ---------- 最初の1本を出すコース ----------
@@ -273,6 +330,7 @@ function home() {
   return `<div class="top"><div><h1>ホーム</h1><p>${p.niche ? esc(p.niche) + "・" : ""}${PLATFORMS[p.platform]}・1日 ${p.minutes}分</p></div><a class="btn" href="#settings">設定</a></div>
   <ol class="stages" aria-label="いまの段階">${labels.map((l, i) => `<li class="${i + 1 < st ? "done" : i + 1 === st ? "now" : ""}"><small>${i + 1 < st ? "済み" : i + 1 === st ? "いまここ" : (i + 1) + "段階目"}</small>${l}</li>`).join("")}</ol>
   ${startCard()}
+  <div class="linkcards"><a href="#plan"><strong>90日プランを見る →</strong><span>今週やることと、目標に必要な数</span></a></div>
   <section class="card hero">
     <div class="row" style="justify-content:space-between"><h2 style="margin:0">今日やること</h2><span class="small muted">${done}/${tasks.length}件 完了</span></div>
     ${next ? `<p class="eyebrow" style="margin:12px 0 0">今日の1歩</p><h2>${esc(next.title)}</h2><p class="desc">${esc(next.desc)}</p>
@@ -457,7 +515,7 @@ function offers() {
 function settings() {
   const p = S.profile || { goal: 50000, minutes: 90, platform: "instagram", niche: "", started: todayKey() };
   return `<div class="top"><div><h1>設定</h1></div></div>
-  <form onsubmit="return false" class="card" id="st" style="display:flex;flex-direction:column;gap:12px"><h2>目標とペース</h2><div class="grid2"><label class="f">月の目標（円）<input id="s-goal" type="number" min="1000" step="1000" value="${p.goal}" required></label><label class="f">1日に使える時間（分）<input id="s-min" type="number" min="15" step="15" value="${p.minutes}" required></label><label class="f">メインの媒体<select id="s-pf">${Object.entries(PLATFORMS).map(([k, l]) => `<option value="${k}" ${k === p.platform ? "selected" : ""}>${l}</option>`).join("")}</select></label><label class="f">ジャンル<input id="s-niche" value="${esc(p.niche)}"></label><label class="f">開始日（段階の計算に使います）<input id="s-start" type="date" value="${p.started}"></label></div><button class="btn primary" type="submit" style="align-self:flex-start">保存する</button></form>
+  <form onsubmit="return false" class="card" id="st" style="display:flex;flex-direction:column;gap:12px"><h2>目標とペース</h2><div class="grid2"><label class="f">月の目標（円）<input id="s-goal" type="number" min="1000" step="1000" value="${p.goal}" required></label><label class="f">1日に使える時間（分）<input id="s-min" type="number" min="15" step="15" value="${p.minutes}" required></label><label class="f">メインの媒体<select id="s-pf">${Object.entries(PLATFORMS).map(([k, l]) => `<option value="${k}" ${k === p.platform ? "selected" : ""}>${l}</option>`).join("")}</select></label><label class="f">ジャンル<input id="s-niche" value="${esc(p.niche)}"></label><label class="f">開始日（段階の計算に使います）<input id="s-start" type="date" value="${p.started}"></label></div><button class="btn primary" type="submit" style="align-self:flex-start">保存して90日プランを見る</button></form>
   <section class="card"><h2>データの持ち出し・引き継ぎ</h2><p class="small muted" style="margin:0 0 8px">データはこのブラウザの中にだけあります。別の端末やPC版アプリに移すときは、下の文字列をコピーして貼り付けてください。</p><div class="row"><button class="btn" id="exp" type="button">JSONをコピー</button><button class="btn" id="impbtn" type="button">貼り付けて読み込む</button></div><textarea id="imp" hidden placeholder="ここにJSONを貼り付けて、もう一度「貼り付けて読み込む」を押す"></textarea></section>
   <section class="card"><h2>最初からやり直す</h2><p class="small muted" style="margin:0 0 8px">すべての記録・案件・下書き・学習の進み具合を消します。元に戻せません。</p><button class="btn" id="reset1" type="button">全データを削除…</button><div class="row" id="reset2" hidden><span class="small">本当に削除しますか？</span><button class="btn" id="reset3" type="button" style="color:var(--bad)">はい、削除する</button><button class="btn ghost" id="reset4" type="button">やめる</button></div></section>
   <p class="small muted">PC版（Affiliate Pilot AI）では、ローカルAI（Ollama）による相談・自動化、ロードマップ、アカウント診断などの全機能が使えます。</p>`;
@@ -630,11 +688,11 @@ function bind(v) {
   v.querySelectorAll("[data-done]").forEach((b) => b.onclick = () => setT(b.dataset.done, "done"));
   v.querySelectorAll("[data-skip]").forEach((b) => b.onclick = () => setT(b.dataset.skip, "skipped"));
   v.querySelectorAll("[data-toggle]").forEach((b) => b.onclick = () => { const t = tk.find((x) => x.id === b.dataset.toggle); setT(t.id, t.status === "done" ? "todo" : "done"); });
-  bindKnowledge(v);
+  bindKnowledge(v); bindPlan(v);
   v.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => { const d = { ...startDone() }; if (d[b.dataset.start]) delete d[b.dataset.start]; else { d[b.dataset.start] = true; toast("1つ進みました"); } S.flags = { ...(S.flags || {}), starter: d }; save(); render(); });
   if ($("rc")) $("rc").onsubmit = (e) => { e.preventDefault(); runRecommend(); };
-  if ($("ob")) $("ob").onsubmit = (e) => { e.preventDefault(); S.profile = { goal: num("ob-goal"), minutes: num("ob-min"), platform: $("ob-pf").value, niche: $("ob-niche").value.trim(), started: todayKey() }; S.tasks = {}; save(); toast("準備ができました。今日の1歩から始めましょう"); render(); };
-  if ($("st")) $("st").onsubmit = (e) => { e.preventDefault(); S.profile = { ...(S.profile || {}), goal: num("s-goal"), minutes: num("s-min"), platform: $("s-pf").value, niche: $("s-niche").value.trim(), started: $("s-start").value || todayKey() }; S.tasks = {}; save(); toast("保存しました"); render(); };
+  if ($("ob")) $("ob").onsubmit = (e) => { e.preventDefault(); S.profile = { goal: num("ob-goal"), minutes: num("ob-min"), platform: $("ob-pf").value, niche: $("ob-niche").value.trim(), started: todayKey() }; S.tasks = {}; save(); toast("90日プランを作りました"); go("plan"); };
+  if ($("st")) $("st").onsubmit = (e) => { e.preventDefault(); S.profile = { ...(S.profile || {}), goal: num("s-goal"), minutes: num("s-min"), platform: $("s-pf").value, niche: $("s-niche").value.trim(), started: $("s-start").value || todayKey() }; S.tasks = {}; save(); toast("保存して、90日プランを作り直しました"); go("plan"); };
   if ($("quiz")) $("quiz").onsubmit = (e) => { e.preventDefault(); const l = COURSES.flatMap((c) => c.lessons).find((x) => x.id === sub); let ok = 0; l.quiz.forEach((q, i) => { const a = Number(new FormData($("quiz")).get("q" + i)); $("exp" + i).hidden = false; $("exp" + i).style.color = a === q.answer ? "var(--good)" : "var(--bad)"; if (a === q.answer) ok++; }); const sc = ok / l.quiz.length; $("score").textContent = `${ok}/${l.quiz.length} 正解（${Math.round(sc * 100)}%）`; if (sc >= 0.8) { S.progress[l.id] = { done: true, score: sc, at: todayKey() }; save(); toast("レッスン完了！"); $("score").insertAdjacentHTML("beforebegin", '<span class="pill good">完了</span>'); } else toast("もう一度本文を読んで挑戦してみましょう"); };
   if ($("gen")) { bindMake();
     $("g-body").oninput = runLint; if (!$("out").hidden) runLint();
