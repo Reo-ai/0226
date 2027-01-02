@@ -43,6 +43,12 @@ describe("site-analyze", () => {
     expect(r.notes.length).toBeGreaterThan(0);
   });
 
+  it("睡眠・寝具と外食を見分け、どこにでも出る言葉だけでは確からしさを上げない", () => {
+    expect(classify(extractedFromText("眠れない夜に。枕の選び方と寝室の明るさ。スマホは置いて。"))[0].id).toBe("sleep");
+    expect(classify(extractedFromText("寿司の食べ歩き。回転寿司の新メニューのおすすめと予約の取り方。"))[0].id).toBe("gourmet");
+    expect(recommend(extractedFromText("おすすめを比較してレビュー。便利で簡単。予約の感想。".repeat(50)), "website").confidence).toBe("low");
+  });
+
   it("短い語は、別の言葉の一部に当たらない", () => {
     expect(countKeyword("日本の本を読む本当の話", "本")).toBe(1);
     expect(countKeyword("email と ai と aiツール", "ai")).toBe(2);

@@ -15,7 +15,7 @@ describe("knowledge", () => {
       expect(g.id && g.estimate && g.steps?.length === 4 && g.ideas?.length === 3 && g.picks?.length === 3, g.name).toBe(true);
       if (g.min !== null) { expect(g.estimate!.unit).toBeGreaterThanOrEqual(g.min); expect(g.estimate!.unit).toBeLessThanOrEqual(g.max!); }
     }
-    expect(new Set(GENRE_LIST.flatMap((g) => g.id ?? [])).size).toBe(21);
+    expect(new Set(GENRE_LIST.flatMap((g) => g.id ?? [])).size).toBe(23);
   });
   it("収入分布の合計が100%になる", () => {
     expect((KNOWLEDGE.income as [string, number][]).reduce((a, [, v]) => a + v, 0)).toBeCloseTo(100);

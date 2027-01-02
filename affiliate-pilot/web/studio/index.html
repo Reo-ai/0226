@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>Affiliate Pilot かんたん版</title>
-<meta name="claude:search" content="アフィリエイト初心者向けの学習と管理のアプリ。26ジャンルの報酬の目安と収入の推定、やり方、投稿作りのためのAIへの指示文、講座、案件管理、成果の記録ができる。">
+<meta name="claude:search" content="アフィリエイト初心者向けの学習と管理のアプリ。28ジャンルの報酬の目安と収入の推定、やり方、投稿作りのためのAIへの指示文、講座、案件管理、成果の記録ができる。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 /* Layout: 深緑のサイドバー（スマホは下部タブ）＋ 中央1カラムに「今日の1歩」。初心者向けに画面ごとに1つの仕事だけ置く */
@@ -134,7 +134,6 @@ pre.out { white-space: pre-wrap; word-break: break-word; background: var(--soft)
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#070e1f; --card:#0f1a33; --fg:#e6ebfa; --muted:#a3afcc; --line:#22314f; --soft:#14213f; --accent:#3f6bff; --accent-soft:#172650; --side:#0b1226; --side-fg:#b9c6ea; --c2:#e0b64f; } }
 .to-entry { display:inline-flex; align-items:center; min-height:44px; margin-bottom:6px; font-weight:700; text-decoration:none; }
 </style>
-
 </head>
 <body>
 
@@ -476,6 +475,111 @@ const KN = {
      "使わなくなった道具の買取",
      "買取の成立",
      "趣味の名前＋買取"
+    ]
+   ]
+  },
+  {
+   "name": "睡眠・寝具（枕・マットレス）",
+   "tier": "start",
+   "min": 40,
+   "max": 300,
+   "condition": "商品の購入",
+   "why": "比べる点（高さ・素材・洗えるか）がはっきりしていて、体験がなくても公式の数字でまとめられます。",
+   "how": "安い枕だけでなく、料率の高いメーカー直販の案件を1つ混ぜる。",
+   "note": "金額は、楽天の料率2%で計算した値です。2,000円の枕で40円、15,000円で300円。メーカー直販の料率は、ASPの管理画面で確認してください。体への効果は書けません。",
+   "sources": [
+    "rkt"
+   ],
+   "id": "sleep",
+   "bestMedia": "Instagram・ブログ",
+   "steps": [
+    "ASPで「枕」「マットレス」を検索し、料率の高い順に3つ選ぶ",
+    "高さ・素材・洗えるか・値段を公式ページで確認する",
+    "安い・中くらい・高いの3つを1枚の表にする",
+    "ストーリーズか記事に、PRと書いてリンクを置く"
+   ],
+   "ideas": [
+    "枕の高さ、7cmと10cmの違い",
+    "2,000円台と1万円台の枕を比べた",
+    "洗える枕だけを集めた"
+   ],
+   "estimate": {
+    "unit": 200,
+    "cvr": [
+     1,
+     2,
+     3
+    ],
+    "approval": 80
+   },
+   "picks": [
+    [
+     "枕（メーカー直販）",
+     "商品の購入",
+     "枕"
+    ],
+    [
+     "マットレス・布団",
+     "商品の購入",
+     "マットレス"
+    ],
+    [
+     "アイマスク・パジャマ",
+     "商品の購入",
+     "楽天・Amazon"
+    ]
+   ]
+  },
+  {
+   "name": "外食・食べ歩き（寿司・グルメ）",
+   "tier": "start",
+   "min": 80,
+   "max": 400,
+   "condition": "商品の購入・寄付・予約",
+   "why": "食べ物の写真は目に留まりやすい一方、店の紹介だけでは報酬が出ません。",
+   "how": "店の紹介のあとに、家で食べられるお取り寄せを1つ置く。",
+   "note": "金額は、5,000円の食品を楽天4%、Amazon8%で紹介した計算です（最小は楽天で2,000円の商品）。飲食店の予約の報酬は確認できていません。",
+   "sources": [
+    "rkt",
+    "amz"
+   ],
+   "id": "gourmet",
+   "bestMedia": "Instagram・TikTok",
+   "steps": [
+    "よく見られた投稿のネタを3つ書き出す",
+    "同じネタのお取り寄せを楽天で探す",
+    "値段・量・届く日数を表にする",
+    "ロゴや店の写真を使っていないか確かめて出す"
+   ],
+   "ideas": [
+    "店で食べたネタを、家で食べるならいくら？",
+    "いくらの食べ比べ、値段と量の表",
+    "手巻き寿司に必要な物の一覧"
+   ],
+   "estimate": {
+    "unit": 200,
+    "cvr": [
+     1,
+     2,
+     3
+    ],
+    "approval": 80
+   },
+   "picks": [
+    [
+     "海鮮・寿司ネタのお取り寄せ",
+     "商品の購入",
+     "楽天アフィリエイト"
+    ],
+    [
+     "ふるさと納税の返礼品",
+     "寄付",
+     "ふるさと納税"
+    ],
+    [
+     "寿司桶・包丁などの道具",
+     "商品の購入",
+     "楽天・Amazon"
     ]
    ]
   },
@@ -2076,8 +2180,11 @@ function assetCalc(a) {
   const need = (g, u = unit) => needViews(g, ctr, cvr, appr, u), target = a.goal ? need(a.goal) : null, first = Math.ceil(1 / (ctr / 100) / (cvr / 100) / (appr / 100) / 100) * 100;
   const times = target && a.views ? target / a.views : null;
   const stop = a.asp === "stopped" ? ["ASPの登録", "外された理由を直して、復活を頼む"] : a.views == null ? ["数字が不明", "直近28日に見られた数を調べて入れる"] : a.views < 100 ? (a.platform === "blog" ? ["記事が開かれていない", "検索に出ている記事から直して、クリックを増やす"] : ["見られていない", "投稿を再開する"]) : a.views < first ? ["見られた数", `成果1件の目安まで、あと${numJ(first - a.views)}回`] : a.asp === "none" ? ["ASPの登録", "ASPに登録して、案件に申し込む"] : !a.clicks ? ["リンクが押されていない", "リンクの場所と言葉を直す"] : ["成果の数", "案件と紹介のしかたを比べる"];
-  return { ctr, cvr, appr, unit, own, need, target, first, times, stop };
+  const span = !a.cvr && target ? [needViews(a.goal, ctr, 2, appr, unit), needViews(a.goal, ctr, 0.5, appr, unit)] : null;
+  return { ctr, cvr, appr, unit, own, need, target, first, times, stop, span };
 }
+/** 大きな数を、仮の計算に見合う細かさ（上2けた）で書く */
+const about = (n) => { const r = Number(Number(n).toPrecision(2)); return r >= 1e8 ? numJ(r / 1e8) + "億" : r >= 1e4 ? numJ(r / 1e4) + "万" : numJ(r); };
 function assetsHome() {
   return assets().length ? `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">持ち札</h2><button class="btn" data-go="assets">くわしく見る →</button></div><ul style="margin:8px 0 0;padding-left:20px">${assets().map((a) => `<li><strong>${esc(a.name)}</strong>：${esc(assetCalc(a).stop[0])}</li>`).join("")}</ul></section>` : "";
 }
@@ -2086,9 +2193,9 @@ function assetCard(a) {
   return `<section class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(a.name)}</h2><span class="small muted">${PLATFORMS[a.platform]}・${ASP_STATE[a.asp]}</span></div>
     <p class="eyebrow" style="margin:12px 0 0">いま止まっている所</p><p style="margin:2px 0 0"><strong>${esc(c.stop[0])}</strong>　${esc(c.stop[1])}</p>
     ${a.reason ? `<div class="note" style="margin-top:10px;white-space:pre-wrap">${esc(a.reason)}</div>` : ""}
-    <div class="kpi" style="margin-top:12px"><div><span>いま見られた数</span><strong>${numJ(a.views)}</strong><em>直近28日</em></div><div><span>成果1件の目安</span><strong>${numJ(c.first)}</strong><em>承認まで含む</em></div><div><span>目標に必要な数</span><strong>${numJ(c.target)}</strong><em>${a.goal ? "月" + yen(a.goal) : "目標なし"}</em></div><div><span>目標まで</span><strong>${c.times == null ? "—" : c.times <= 1 ? "届く計算" : "約" + (c.times >= 10000 ? numJ(Math.round(c.times / 10000)) + "万" : numJ(c.times < 10 ? Math.round(c.times * 10) / 10 : Number(c.times.toPrecision(2)))) + "倍"}</strong><em>いまの何倍必要か</em></div></div>
-    ${a.goal ? `<p class="small" style="margin:12px 0 4px"><strong>1件の報酬が変わると、必要な数はこう変わります</strong></p><div class="tbl"><table><tbody>${[...new Set([c.unit, 3000, 5000, 15000])].sort((x, y) => x - y).map((u) => `<tr><td>1件 ${yen(u)}${u === c.unit ? "（いまの想定）" : ""}</td><td style="text-align:right">${numJ(c.need(a.goal, u))}回</td></tr>`).join("")}</tbody></table></div>` : ""}
-    <p class="small muted" style="margin:8px 0 0">計算：リンクが押される割合 ${Math.round(c.ctr * 10) / 10}%（${c.own ? "自分の数字" : "仮"}）・成約率 ${c.cvr}%${a.cvr ? "" : "（仮）"}・承認率 ${c.appr}%${a.appr ? "" : "（仮）"}</p>
+    <div class="kpi" style="margin-top:12px"><div><span>いま見られた数</span><strong>${numJ(a.views)}</strong><em>直近28日</em></div><div><span>成果1件の目安</span><strong>${numJ(c.first)}</strong><em>承認まで含む</em></div><div><span>目標に必要な数</span><strong>${c.target ? "約" + about(c.target) : "—"}</strong><em>${c.span ? `${about(c.span[0])}〜${about(c.span[1])}回の幅` : a.goal ? "月" + yen(a.goal) : "目標なし"}</em></div><div><span>目標まで</span><strong>${c.times == null ? "—" : c.times <= 1 ? "届く計算" : "約" + about(c.times) + "倍"}</strong><em>いまの何倍必要か</em></div></div>
+    ${a.goal ? `<p class="small" style="margin:12px 0 4px"><strong>1件の報酬が変わると、必要な数はこう変わります</strong></p><div class="tbl"><table><tbody>${[...new Set([c.unit, 3000, 5000, 15000])].sort((x, y) => x - y).map((u) => `<tr><td>1件 ${yen(u)}${u === c.unit ? "（いまの想定）" : ""}</td><td style="text-align:right">約${about(c.need(a.goal, u))}回</td></tr>`).join("")}</tbody></table></div>` : ""}
+    <p class="small muted" style="margin:8px 0 0">計算：リンクが押される割合 ${Math.round(c.ctr * 10) / 10}%（${c.own ? "自分の数字" : "仮"}）・成約率 ${c.cvr}%${a.cvr ? "" : "（仮）"}・承認率 ${c.appr}%${a.appr ? "" : "（仮）"}${c.span ? "。幅は、成約率が2%のときと0.5%のとき" : ""}</p>
     ${next.length ? `<p class="eyebrow" style="margin:14px 0 4px">次にやること</p><ol style="margin:0;padding-left:20px">${next.map((x) => `<li style="margin-bottom:4px">${esc(x)}</li>`).join("")}</ol>` : ""}
     <div class="row" style="margin-top:12px"><button class="btn" data-aedit="${a.id}">数字を直す</button><button class="btn ghost" data-adel="${a.id}">削除</button></div></section>`;
 }
@@ -2283,7 +2390,7 @@ function learn() {
     <ul class="lessons">${c.lessons.map((l, i) => `<li><button class="${S.progress[l.id]?.done ? "done" : ""}" data-lesson="${l.id}"><span class="n">${S.progress[l.id]?.done ? "✓" : i + 1}</span><span style="flex:1">${esc(l.title)}</span><span class="small muted">${l.min}分</span></button></li>`).join("")}</ul>`; }
   if (!COURSES.length) return `<div class="top"><div><h1>学ぶ</h1></div></div><p class="muted">${coursesError ? "講座データを読み込めませんでした。インターネット接続を確認して、ページを再読み込みしてください。" : "講座データを読み込んでいます…"}</p>`;
   return `<div class="top"><div><h1>学ぶ</h1><p>8講座・57レッスン。全部見なくても始められます。初めての人は「最初の1本」から進めてください。</p></div></div>
-  <div class="linkcards"><a href="#start"><strong>最初の1本を出すコース →</strong><span>約2時間・7ステップ</span></a><a href="#knowledge"><strong>稼げるジャンル →</strong><span>26ジャンルの報酬の目安、収入の推定、やり方</span></a></div>
+  <div class="linkcards"><a href="#start"><strong>最初の1本を出すコース →</strong><span>約2時間・7ステップ</span></a><a href="#knowledge"><strong>稼げるジャンル →</strong><span>28ジャンルの報酬の目安、収入の推定、やり方</span></a></div>
   <div class="courses">${COURSES.map((c) => { const d = lessonsDone(c.id); return `<button data-course="${c.id}"><span class="row" style="justify-content:space-between"><strong>${c.no}. ${esc(c.title)}</strong><span class="pill ${d === c.lessons.length ? "good" : d ? "acc" : ""}">${d}/${c.lessons.length}</span></span><span class="small muted">${esc(c.summary.slice(0, 60))}…</span><span class="bar" style="height:6px"><i style="width:${d / c.lessons.length * 100}%"></i></span></button>`; }).join("")}</div>`;
 }
 function lesson() {
@@ -2456,7 +2563,7 @@ function settings() {
 }
 
 // ---------- おすすめ案件の提案（URL / 貼り付けテキストからジャンル判定） ----------
-const GENRES = [{"id":"career","label":"転職・キャリア","strong":["転職","退職","面接","履歴書","職務経歴書","転職エージェント","キャリア","第二新卒","内定"],"weak":["年収","求人","仕事","上司","残業","ブラック企業","ホワイト","働き方"],"offerTypes":[{"name":"転職エージェント（無料面談予約）","action":"無料登録・面談"},{"name":"転職サイト（会員登録）","action":"無料会員登録"},{"name":"退職代行","action":"申込"},{"name":"資格・スキル講座（転職向け）","action":"無料カウンセリング・資料請求"}],"asps":["A8.net","afb（アフィb）","バリューコマース","アクセストレード"],"angles":["年代×職種で絞った体験談（例: 30代未経験から〇〇へ）","エージェント比較は『担当の質』『求人の非公開数』など自分で確認できる軸で","退職・転職の不安→解決の順に書く"],"cautions":["『必ず年収アップ』など断定表現はNG。実体験か公式情報に限る"]},{"id":"finance","label":"お金・投資・クレカ","strong":["投資","nisa","積立","株","fx","仮想通貨","ビットコイン","クレジットカード","クレカ","証券","ポイ活","節約","家計","副業"],"weak":["ポイント","還元","資産","貯金","口座","利回り","配当","iDeCo","ideco","ローン"],"offerTypes":[{"name":"証券口座開設","action":"口座開設（本人確認完了まで）"},{"name":"クレジットカード発行","action":"カード発行"},{"name":"FX・暗号資産口座","action":"口座開設＋取引"},{"name":"家計簿・ポイ活アプリ","action":"アプリ登録"}],"asps":["A8.net","アクセストレード","afb（アフィb）","バリューコマース","もしもアフィリエイト"],"angles":["『初心者が最初の1口座を開くまで』の手順記事","ポイント還元は公式の数字だけを引用","リスクと手数料を正直に書くと承認率と信頼が上がる"],"cautions":["金融商品は景品表示法・金融商品取引法の表現規制あり。『確実に儲かる』は不可。案件ごとのNG表現を必ず確認"]},{"id":"beauty","label":"美容・コスメ・スキンケア","strong":["コスメ","スキンケア","化粧品","美容液","美白","毛穴","ファンデ","リップ","メイク","シャンプー","ヘアケア","美容"],"weak":["保湿","肌","乾燥","ニキビ","プチプラ","デパコス","成分","レビュー","韓国"],"offerTypes":[{"name":"化粧品・スキンケア定期（初回）","action":"初回購入（定期）"},{"name":"美容サプリ・インナーケア","action":"購入"},{"name":"美容クリニック・脱毛（カウンセリング）","action":"無料カウンセリング来店"},{"name":"コスメECモール","action":"購入"}],"asps":["afb（アフィb）","A8.net","もしもアフィリエイト","楽天アフィリエイト","Amazonアソシエイト"],"angles":["肌質・年代を明記したビフォーアフターではなく『使用感』中心","定期縛り・解約条件を先に書くと否認が減る","成分の説明は公式サイトの記載範囲で"],"cautions":["薬機法: 『シミが消える』『治る』など効能の断定は不可。『個人の感想』でも誇大表現は不可"]},{"id":"fitness","label":"ダイエット・筋トレ・フィットネス","strong":["ダイエット","筋トレ","宅トレ","運動","トレーニング","ジム","プロテイン","痩せ","体脂肪","糖質","ヨガ","ピラティス"],"weak":["体重","食事","カロリー","腹筋","ランニング","ストレッチ","姿勢","健康"],"offerTypes":[{"name":"パーソナルジム（無料カウンセリング）","action":"無料カウンセリング来店"},{"name":"オンラインフィットネス・ヨガ","action":"無料体験・有料登録"},{"name":"プロテイン・サプリ（定期）","action":"初回購入"},{"name":"宅食・置き換え食","action":"購入"}],"asps":["A8.net","afb（アフィb）","もしもアフィリエイト","Amazonアソシエイト"],"angles":["『〇日続けた記録』など継続のリアルが刺さる","ジム比較は料金体系・解約条件を自分で確認して書く","自宅派/ジム派で読者を分ける"],"cautions":["『〇kg痩せる』の断定は不可。体験は『個人の結果』と明記"]},{"id":"health","label":"健康・サプリ・睡眠","strong":["サプリ","睡眠","不眠","腸活","乳酸菌","疲労","免疫","血糖","血圧","整体","マッサージ"],"weak":["健康","栄養","ビタミン","体調","ストレス","肩こり","腰痛","目の疲れ"],"offerTypes":[{"name":"健康食品・サプリ（定期初回）","action":"初回購入"},{"name":"マットレス・寝具","action":"購入"},{"name":"オンライン診療・検査キット","action":"申込"}],"asps":["afb（アフィb）","A8.net","もしもアフィリエイト","楽天アフィリエイト"],"angles":["悩み（眠れない等）→試したこと→変化の順","成分や機能性表示は公式記載の範囲で引用"],"cautions":["薬機法・健康増進法: 病気が治る、予防できる等の表現は不可"]},{"id":"english","label":"英語・語学学習","strong":["英語","toeic","英会話","オンライン英会話","留学","英検","toefl","ielts","単語","リスニング"],"weak":["勉強","学習","教材","スピーキング","発音","海外","外国人"],"offerTypes":[{"name":"オンライン英会話（無料体験）","action":"無料体験レッスン"},{"name":"英語コーチング（無料カウンセリング）","action":"無料カウンセリング"},{"name":"英語学習アプリ","action":"有料登録"},{"name":"留学エージェント","action":"資料請求・相談"}],"asps":["A8.net","afb（アフィb）","バリューコマース","アクセストレード"],"angles":["スコアの推移を記録として見せる（数字は自分の実績のみ）","『無料体験の流れ』を画像付きで","目的別（TOEIC/会話/留学）で比較"]},{"id":"programming","label":"プログラミング・ITスキル","strong":["プログラミング","エンジニア","python","javascript","react","コード","web制作","スクール","未経験","webデザイン","ai","chatgpt"],"weak":["学習","転職","ポートフォリオ","フリーランス","開発","アプリ","ツール","効率化"],"offerTypes":[{"name":"プログラミングスクール（無料カウンセリング）","action":"無料カウンセリング・説明会"},{"name":"動画学習サービス","action":"有料登録"},{"name":"レンタルサーバー・ドメイン","action":"契約"},{"name":"AIツール・SaaS","action":"有料登録"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト"],"angles":["学習ロードマップ記事に『この段階で使った教材』として自然に置く","サーバー・ツールは『自分の設定手順』が最強の記事","スクールは料金・期間・転職保証の条件を公式で確認して比較"]},{"id":"parenting","label":"子育て・教育・妊娠出産","strong":["子育て","育児","妊娠","出産","赤ちゃん","ベビー","幼児","小学生","通信教育","知育","保育園","ママ","パパ"],"weak":["子ども","子供","離乳食","おむつ","習い事","受験","教材","絵本","家族"],"offerTypes":[{"name":"通信教育・タブレット学習（資料請求/入会）","action":"資料請求・入会"},{"name":"ベビー用品・サブスク","action":"購入・登録"},{"name":"家事代行・宅食","action":"初回利用"},{"name":"学資保険・保険相談","action":"無料相談"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト","Amazonアソシエイト"],"angles":["月齢・学年ごとの悩みに対応した記事","資料請求系は『届いた中身』を見せる","時短・家事負担の軽減は共感を得やすい"]},{"id":"gadget","label":"ガジェット・家電・PC","strong":["ガジェット","家電","iphone","android","イヤホン","ヘッドホン","モニター","キーボード","マウス","pc","パソコン","スマホ","カメラ","ロボット掃除機"],"weak":["レビュー","開封","比較","おすすめ","コスパ","スペック","便利","usb"],"offerTypes":[{"name":"Amazon・楽天などの物販（商品リンク）","action":"購入"},{"name":"家電量販店EC","action":"購入"},{"name":"格安SIM・光回線","action":"契約"},{"name":"サブスク（音楽・動画）","action":"有料登録"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","もしもアフィリエイト","バリューコマース","A8.net"],"angles":["『買って失敗した点』を入れると信頼される","比較表＋用途別おすすめ","セール時期の記事はクリックが伸びる"]},{"id":"telecom","label":"通信・光回線・格安SIM","strong":["光回線","格安sim","sim","wifi","wi-fi","ポケットwifi","回線","ギガ","通信費","mvno","乗り換え","mnp"],"weak":["スマホ","料金","速度","契約","解約","キャンペーン","節約"],"offerTypes":[{"name":"光回線（申込＋開通）","action":"申込・開通"},{"name":"格安SIM（MNP契約）","action":"契約"},{"name":"ホームルーター・ポケットWi-Fi","action":"契約"}],"asps":["A8.net","アクセストレード","afb（アフィb）","バリューコマース"],"angles":["『今の契約から乗り換えてこう変わった』の実例","料金は公式の最新表記を日付付きで引用","解約金・縛りを先に書く"],"cautions":["キャンペーン条件は変わりやすい。更新日を明記"]},{"id":"travel","label":"旅行・ホテル・おでかけ","strong":["旅行","ホテル","温泉","観光","宿","飛行機","航空券","旅","海外旅行","国内旅行","キャンプ"],"weak":["予約","おすすめ","グルメ","絶景","週末","レンタカー","マイル","格安"],"offerTypes":[{"name":"宿泊予約サイト","action":"予約・宿泊完了"},{"name":"航空券・ツアー予約","action":"予約"},{"name":"レンタカー・アクティビティ予約","action":"予約"},{"name":"旅行向けクレジットカード","action":"カード発行"}],"asps":["バリューコマース","A8.net","楽天アフィリエイト","もしもアフィリエイト"],"angles":["モデルコース＋そのまま予約できる導線","『このホテルを選んだ理由』を写真付きで","旅費内訳の公開はクリックされやすい"]},{"id":"housing","label":"引越し・不動産・暮らし","strong":["引越し","引っ越し","賃貸","不動産","マイホーム","住宅ローン","リフォーム","一人暮らし","物件","間取り"],"weak":["家賃","新生活","収納","インテリア","家具","掃除","暮らし"],"offerTypes":[{"name":"引越し一括見積もり","action":"見積もり依頼"},{"name":"不動産査定・売却相談","action":"査定依頼"},{"name":"家具・インテリアEC","action":"購入"},{"name":"ハウスクリーニング・不用品回収","action":"申込"}],"asps":["A8.net","アクセストレード","afb（アフィb）","楽天アフィリエイト"],"angles":["引越し準備チェックリスト記事に見積もり導線","一人暮らし初期費用の内訳"]},{"id":"dating","label":"恋愛・婚活・マッチング","strong":["婚活","マッチングアプリ","恋愛","出会い","結婚相談所","デート","彼氏","彼女","結婚"],"weak":["アプリ","プロフィール","メッセージ","モテ","独身","30代","40代"],"offerTypes":[{"name":"マッチングアプリ（登録）","action":"無料登録・有料会員"},{"name":"結婚相談所（無料相談）","action":"無料カウンセリング"},{"name":"婚活パーティー予約","action":"参加申込"}],"asps":["A8.net","afb（アフィb）","アクセストレード"],"angles":["年代・目的別アプリ比較（自分で使った範囲で）","プロフィール文の作り方など実用記事に導線"],"cautions":["出会い系規制・年齢確認の案内。未成年向け表現は不可"]},{"id":"vod","label":"動画配信・サブスク・エンタメ","strong":["vod","動画配信","アニメ","ドラマ","映画","見放題","netflix","u-next","hulu","amazon prime","配信","見逃し"],"weak":["おすすめ","ランキング","感想","ネタバレ","声優","漫画","無料トライアル"],"offerTypes":[{"name":"動画配信サービス（無料トライアル登録）","action":"無料体験登録"},{"name":"電子書籍・漫画サービス","action":"会員登録・購入"},{"name":"音楽配信","action":"有料登録"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト","Amazonアソシエイト"],"angles":["作品名で検索される記事に『どこで見られるか』を添える","配信状況は変わるので更新日を明記"],"cautions":["配信有無・無料期間は公式で確認。ネタバレ・画像転載に注意"]},{"id":"game","label":"ゲーム・ホビー","strong":["ゲーム","switch","ps5","steam","ゲーミング","攻略","スマホゲーム","ガチャ","プラモ","フィギュア","ボードゲーム"],"weak":["レビュー","配信","実況","周辺機器","コントローラー","ヘッドセット","モニター"],"offerTypes":[{"name":"ゲーミングPC・周辺機器（物販）","action":"購入"},{"name":"ゲームアプリ（インストール・条件達成）","action":"インストール＋到達"},{"name":"ゲーム買取・中古","action":"買取申込"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","A8.net","もしもアフィリエイト"],"angles":["『このプレイ環境で使っている機材』紹介","初心者向けの機材選び"]},{"id":"music","label":"音楽・作曲・楽器","strong":["作曲","dtm","音楽教室","楽器","ギター","ピアノ","ボイトレ","弾き語り","編曲","作詞","ミックス","daw","バンド","ボカロ"],"weak":["音楽","演奏","曲","歌","ベース","ドラム","機材","コード進行"],"offerTypes":[{"name":"音楽教室・DTM教室（無料体験）","action":"無料体験・入会"},{"name":"オンライン音楽レッスン","action":"無料体験・入会"},{"name":"楽器・機材・作曲ソフト（物販）","action":"購入"}],"asps":["A8.net","もしもアフィリエイト","アクセストレード","Amazonアソシエイト"],"angles":["自分の曲や演奏を見本にして、使った機材と手順を見せる","体験レッスンの内容と費用を、受けた順に書く"]},{"id":"pet","label":"ペット","strong":["犬","猫","愛犬","愛猫","保護猫","ペット","ドッグフード","キャットフード","わんちゃん","ねこ","子犬","子猫","トリミング"],"weak":["フード","おやつ","しつけ","動物病院","保険","散歩","トイレ"],"offerTypes":[{"name":"プレミアムペットフード（定期初回）","action":"初回購入"},{"name":"ペット保険（資料請求・申込）","action":"資料請求・申込"},{"name":"ペット用品EC","action":"購入"}],"asps":["A8.net","afb（アフィb）","もしもアフィリエイト","Amazonアソシエイト"],"angles":["うちの子の食いつき・便の変化など具体的な観察","保険は補償内容を公式で確認して比較"]},{"id":"car","label":"車・バイク","strong":["車","軽自動車","クルマ","バイク","中古車","車検","査定","買取","カーリース","ドライブ","タイヤ"],"weak":["燃費","保険","洗車","ナビ","ドラレコ","納車","ローン"],"offerTypes":[{"name":"車・バイク一括査定","action":"査定申込"},{"name":"カーリース（申込）","action":"申込・審査通過"},{"name":"自動車保険一括見積もり","action":"見積もり"},{"name":"カー用品EC","action":"購入"}],"asps":["A8.net","アクセストレード","afb（アフィb）","楽天アフィリエイト"],"angles":["売却体験（査定額の推移は自分の実績のみ）","維持費の内訳記事"]},{"id":"insurance","label":"保険・相談サービス","strong":["保険","生命保険","医療保険","保険相談","fp","ファイナンシャルプランナー","見直し"],"weak":["保障","掛け捨て","加入","老後","年金","相続"],"offerTypes":[{"name":"保険の無料相談（面談完了）","action":"無料相談の面談完了"},{"name":"保険一括見積もり","action":"見積もり"}],"asps":["A8.net","アクセストレード","afb（アフィb）"],"angles":["ライフイベント（結婚・出産・住宅購入）ごとの見直し記事"],"cautions":["保険の比較・募集表現は規制あり。特定商品の断定的推奨は避ける"]},{"id":"food","label":"料理・宅食・グルメ","strong":["レシピ","料理","宅食","ミールキット","お取り寄せ","グルメ","弁当","おかず","自炊","作り置き","時短料理","ふるさと納税","食材宅配"],"weak":["簡単","冷凍","1食","節約","美味しい","食べ","スイーツ","コーヒー"],"offerTypes":[{"name":"食材宅配・ミールキット（初回お試し）","action":"お試しセット購入"},{"name":"冷凍宅食（初回購入）","action":"初回購入"},{"name":"ふるさと納税サイト","action":"寄付（購入）"},{"name":"お取り寄せEC","action":"購入"}],"asps":["A8.net","afb（アフィb）","楽天アフィリエイト","バリューコマース","もしもアフィリエイト"],"angles":["お試しセットの中身を写真で全部見せる","1食あたりの価格は公式の数字を日付付きで"]},{"id":"fashion","label":"ファッション・服","strong":["ファッション","コーデ","服","靴","スニーカー","バッグ","アクセサリー","ユニクロ","gu","古着","着回し"],"weak":["おしゃれ","季節","トレンド","体型","サイズ","プチプラ","ブランド"],"offerTypes":[{"name":"ファッションEC（購入）","action":"購入"},{"name":"服のサブスク・レンタル","action":"登録"},{"name":"ブランド買取","action":"買取申込"}],"asps":["楽天アフィリエイト","Amazonアソシエイト","バリューコマース","A8.net","もしもアフィリエイト"],"angles":["着用写真＋サイズ感（身長・体型）","シーン別コーデに商品リンク"]},{"id":"books","label":"本・漫画・学び","strong":["書評","読書","冊","本","漫画","マンガ","電子書籍","kindle","オーディオブック","audible","小説"],"weak":["おすすめ","要約","感想","名作","学び","自己啓発"],"offerTypes":[{"name":"電子書籍サービス（会員登録・購入）","action":"登録・購入"},{"name":"オーディオブック（無料体験）","action":"無料体験登録"},{"name":"書籍の物販リンク","action":"購入"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","A8.net","バリューコマース"],"angles":["要約・書評の末尾に『どこで読めるか』","ジャンル別まとめ"]},{"id":"smallbiz","label":"副業・ブログ運営・ビジネス","strong":["ブログ","アフィリエイト","副業","seo","wordpress","フリーランス","起業","マーケティング","sns運用","物販","せどり"],"weak":["収益","稼ぐ","集客","ツール","テンプレート","サーバー","ドメイン","デザイン"],"offerTypes":[{"name":"レンタルサーバー（契約）","action":"契約"},{"name":"WordPressテーマ・ツール","action":"購入"},{"name":"ASP自己アフィリエイト・会員登録","action":"会員登録"},{"name":"クラウドソーシング・スキル販売","action":"登録"}],"asps":["A8.net","もしもアフィリエイト","バリューコマース","afb（アフィb）"],"angles":["『自分の作業手順』をそのまま記事に","収益報告は実数のみ、再現性の断定はしない"],"cautions":["『誰でも稼げる』等は不可。実績は自分の数字だけ"]},{"id":"lifestyle","label":"暮らし・ライフスタイル全般","strong":["暮らし","ライフスタイル","日常","丁寧な暮らし","ミニマリスト","家事","掃除","収納"],"weak":["便利","おすすめ","買ってよかった","愛用","習慣","朝活"],"offerTypes":[{"name":"日用品・生活家電（物販）","action":"購入"},{"name":"家事代行・クリーニング","action":"初回利用"},{"name":"サブスク（日用品・コーヒーなど）","action":"登録"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","もしもアフィリエイト","A8.net"],"angles":["『買ってよかったものまとめ』は定番で強い","使用シーンの写真"]}];
+const GENRES = [{"id":"career","label":"転職・キャリア","strong":["転職","退職","面接","履歴書","職務経歴書","転職エージェント","キャリア","第二新卒","内定"],"weak":["年収","求人","仕事","上司","残業","ブラック企業","ホワイト","働き方"],"offerTypes":[{"name":"転職エージェント（無料面談予約）","action":"無料登録・面談"},{"name":"転職サイト（会員登録）","action":"無料会員登録"},{"name":"退職代行","action":"申込"},{"name":"資格・スキル講座（転職向け）","action":"無料カウンセリング・資料請求"}],"asps":["A8.net","afb（アフィb）","バリューコマース","アクセストレード"],"angles":["年代×職種で絞った体験談（例: 30代未経験から〇〇へ）","エージェント比較は『担当の質』『求人の非公開数』など自分で確認できる軸で","退職・転職の不安→解決の順に書く"],"cautions":["『必ず年収アップ』など断定表現はNG。実体験か公式情報に限る"]},{"id":"finance","label":"お金・投資・クレカ","strong":["投資","nisa","積立","株","fx","仮想通貨","ビットコイン","クレジットカード","クレカ","証券","ポイ活","節約","家計","副業"],"weak":["ポイント","還元","資産","貯金","口座","利回り","配当","iDeCo","ideco","ローン"],"offerTypes":[{"name":"証券口座開設","action":"口座開設（本人確認完了まで）"},{"name":"クレジットカード発行","action":"カード発行"},{"name":"FX・暗号資産口座","action":"口座開設＋取引"},{"name":"家計簿・ポイ活アプリ","action":"アプリ登録"}],"asps":["A8.net","アクセストレード","afb（アフィb）","バリューコマース","もしもアフィリエイト"],"angles":["『初心者が最初の1口座を開くまで』の手順記事","ポイント還元は公式の数字だけを引用","リスクと手数料を正直に書くと承認率と信頼が上がる"],"cautions":["金融商品は景品表示法・金融商品取引法の表現規制あり。『確実に儲かる』は不可。案件ごとのNG表現を必ず確認"]},{"id":"beauty","label":"美容・コスメ・スキンケア","strong":["コスメ","スキンケア","化粧品","美容液","美白","毛穴","ファンデ","リップ","メイク","シャンプー","ヘアケア","美容"],"weak":["保湿","肌","乾燥","ニキビ","プチプラ","デパコス","成分","レビュー","韓国"],"offerTypes":[{"name":"化粧品・スキンケア定期（初回）","action":"初回購入（定期）"},{"name":"美容サプリ・インナーケア","action":"購入"},{"name":"美容クリニック・脱毛（カウンセリング）","action":"無料カウンセリング来店"},{"name":"コスメECモール","action":"購入"}],"asps":["afb（アフィb）","A8.net","もしもアフィリエイト","楽天アフィリエイト","Amazonアソシエイト"],"angles":["肌質・年代を明記したビフォーアフターではなく『使用感』中心","定期縛り・解約条件を先に書くと否認が減る","成分の説明は公式サイトの記載範囲で"],"cautions":["薬機法: 『シミが消える』『治る』など効能の断定は不可。『個人の感想』でも誇大表現は不可"]},{"id":"fitness","label":"ダイエット・筋トレ・フィットネス","strong":["ダイエット","筋トレ","宅トレ","運動","トレーニング","ジム","プロテイン","痩せ","体脂肪","糖質","ヨガ","ピラティス"],"weak":["体重","食事","カロリー","腹筋","ランニング","ストレッチ","姿勢","健康"],"offerTypes":[{"name":"パーソナルジム（無料カウンセリング）","action":"無料カウンセリング来店"},{"name":"オンラインフィットネス・ヨガ","action":"無料体験・有料登録"},{"name":"プロテイン・サプリ（定期）","action":"初回購入"},{"name":"宅食・置き換え食","action":"購入"}],"asps":["A8.net","afb（アフィb）","もしもアフィリエイト","Amazonアソシエイト"],"angles":["『〇日続けた記録』など継続のリアルが刺さる","ジム比較は料金体系・解約条件を自分で確認して書く","自宅派/ジム派で読者を分ける"],"cautions":["『〇kg痩せる』の断定は不可。体験は『個人の結果』と明記"]},{"id":"health","label":"健康・サプリ","strong":["サプリ","腸活","乳酸菌","疲労","免疫","血糖","血圧","整体","マッサージ"],"weak":["健康","栄養","ビタミン","体調","ストレス","肩こり","腰痛","目の疲れ"],"offerTypes":[{"name":"健康食品・サプリ（定期初回）","action":"初回購入"},{"name":"マットレス・寝具","action":"購入"},{"name":"オンライン診療・検査キット","action":"申込"}],"asps":["afb（アフィb）","A8.net","もしもアフィリエイト","楽天アフィリエイト"],"angles":["悩み（眠れない等）→試したこと→変化の順","成分や機能性表示は公式記載の範囲で引用"],"cautions":["薬機法・健康増進法: 病気が治る、予防できる等の表現は不可"]},{"id":"sleep","label":"睡眠・寝具","strong":["睡眠","不眠","眠れない","寝つき","寝付き","安眠","快眠","枕","枕選び","抱き枕","枕カバー","マットレス","布団","寝具","パジャマ","アイマスク","寝室","おやすみ","二度寝","ベッド"],"weak":["眠い","眠る","眠り","朝起き","目覚まし","夜更かし","いびき","羊","毛布","シーツ","照明"],"offerTypes":[{"name":"枕","action":"商品の購入"},{"name":"マットレス・布団","action":"商品の購入"},{"name":"アイマスク・耳栓・パジャマ","action":"商品の購入"}],"asps":["A8.net（メーカー直販）","もしもアフィリエイト","楽天アフィリエイト","Amazonアソシエイト"],"angles":["高さ・素材・洗えるかを、公式の数字で比べる","2,000円台と1万円台の違いを1枚の表にする","使っていない商品は「調べてまとめた」と書く"],"cautions":["「眠れる」「疲れが取れる」「肩こりが治る」など、体への効果は書かない"]},{"id":"english","label":"英語・語学学習","strong":["英語","toeic","英会話","オンライン英会話","留学","英検","toefl","ielts","単語","リスニング"],"weak":["勉強","学習","教材","スピーキング","発音","海外","外国人"],"offerTypes":[{"name":"オンライン英会話（無料体験）","action":"無料体験レッスン"},{"name":"英語コーチング（無料カウンセリング）","action":"無料カウンセリング"},{"name":"英語学習アプリ","action":"有料登録"},{"name":"留学エージェント","action":"資料請求・相談"}],"asps":["A8.net","afb（アフィb）","バリューコマース","アクセストレード"],"angles":["スコアの推移を記録として見せる（数字は自分の実績のみ）","『無料体験の流れ』を画像付きで","目的別（TOEIC/会話/留学）で比較"]},{"id":"programming","label":"プログラミング・ITスキル","strong":["プログラミング","エンジニア","python","javascript","react","コード","web制作","スクール","未経験","webデザイン","ai","chatgpt"],"weak":["学習","転職","ポートフォリオ","フリーランス","開発","アプリ","ツール","効率化"],"offerTypes":[{"name":"プログラミングスクール（無料カウンセリング）","action":"無料カウンセリング・説明会"},{"name":"動画学習サービス","action":"有料登録"},{"name":"レンタルサーバー・ドメイン","action":"契約"},{"name":"AIツール・SaaS","action":"有料登録"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト"],"angles":["学習ロードマップ記事に『この段階で使った教材』として自然に置く","サーバー・ツールは『自分の設定手順』が最強の記事","スクールは料金・期間・転職保証の条件を公式で確認して比較"]},{"id":"parenting","label":"子育て・教育・妊娠出産","strong":["子育て","育児","妊娠","出産","赤ちゃん","ベビー","幼児","小学生","通信教育","知育","保育園","ママ","パパ"],"weak":["子ども","子供","離乳食","おむつ","習い事","受験","教材","絵本","家族"],"offerTypes":[{"name":"通信教育・タブレット学習（資料請求/入会）","action":"資料請求・入会"},{"name":"ベビー用品・サブスク","action":"購入・登録"},{"name":"家事代行・宅食","action":"初回利用"},{"name":"学資保険・保険相談","action":"無料相談"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト","Amazonアソシエイト"],"angles":["月齢・学年ごとの悩みに対応した記事","資料請求系は『届いた中身』を見せる","時短・家事負担の軽減は共感を得やすい"]},{"id":"gadget","label":"ガジェット・家電・PC","strong":["ガジェット","家電","iphone","android","イヤホン","ヘッドホン","モニター","キーボード","マウス","pc","パソコン","スマホ","カメラ","ロボット掃除機"],"weak":["レビュー","開封","比較","おすすめ","コスパ","スペック","便利","usb"],"offerTypes":[{"name":"Amazon・楽天などの物販（商品リンク）","action":"購入"},{"name":"家電量販店EC","action":"購入"},{"name":"格安SIM・光回線","action":"契約"},{"name":"サブスク（音楽・動画）","action":"有料登録"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","もしもアフィリエイト","バリューコマース","A8.net"],"angles":["『買って失敗した点』を入れると信頼される","比較表＋用途別おすすめ","セール時期の記事はクリックが伸びる"]},{"id":"telecom","label":"通信・光回線・格安SIM","strong":["光回線","格安sim","sim","wifi","wi-fi","ポケットwifi","回線","ギガ","通信費","mvno","乗り換え","mnp"],"weak":["スマホ","料金","速度","契約","解約","キャンペーン","節約"],"offerTypes":[{"name":"光回線（申込＋開通）","action":"申込・開通"},{"name":"格安SIM（MNP契約）","action":"契約"},{"name":"ホームルーター・ポケットWi-Fi","action":"契約"}],"asps":["A8.net","アクセストレード","afb（アフィb）","バリューコマース"],"angles":["『今の契約から乗り換えてこう変わった』の実例","料金は公式の最新表記を日付付きで引用","解約金・縛りを先に書く"],"cautions":["キャンペーン条件は変わりやすい。更新日を明記"]},{"id":"travel","label":"旅行・ホテル・おでかけ","strong":["旅行","ホテル","温泉","観光","宿","飛行機","航空券","旅","海外旅行","国内旅行","キャンプ"],"weak":["予約","おすすめ","絶景","週末","レンタカー","マイル","格安"],"offerTypes":[{"name":"宿泊予約サイト","action":"予約・宿泊完了"},{"name":"航空券・ツアー予約","action":"予約"},{"name":"レンタカー・アクティビティ予約","action":"予約"},{"name":"旅行向けクレジットカード","action":"カード発行"}],"asps":["バリューコマース","A8.net","楽天アフィリエイト","もしもアフィリエイト"],"angles":["モデルコース＋そのまま予約できる導線","『このホテルを選んだ理由』を写真付きで","旅費内訳の公開はクリックされやすい"]},{"id":"housing","label":"引越し・不動産・暮らし","strong":["引越し","引っ越し","賃貸","不動産","マイホーム","住宅ローン","リフォーム","一人暮らし","物件","間取り"],"weak":["家賃","新生活","収納","インテリア","家具","掃除","暮らし"],"offerTypes":[{"name":"引越し一括見積もり","action":"見積もり依頼"},{"name":"不動産査定・売却相談","action":"査定依頼"},{"name":"家具・インテリアEC","action":"購入"},{"name":"ハウスクリーニング・不用品回収","action":"申込"}],"asps":["A8.net","アクセストレード","afb（アフィb）","楽天アフィリエイト"],"angles":["引越し準備チェックリスト記事に見積もり導線","一人暮らし初期費用の内訳"]},{"id":"dating","label":"恋愛・婚活・マッチング","strong":["婚活","マッチングアプリ","恋愛","出会い","結婚相談所","デート","彼氏","彼女","結婚"],"weak":["アプリ","プロフィール","メッセージ","モテ","独身","30代","40代"],"offerTypes":[{"name":"マッチングアプリ（登録）","action":"無料登録・有料会員"},{"name":"結婚相談所（無料相談）","action":"無料カウンセリング"},{"name":"婚活パーティー予約","action":"参加申込"}],"asps":["A8.net","afb（アフィb）","アクセストレード"],"angles":["年代・目的別アプリ比較（自分で使った範囲で）","プロフィール文の作り方など実用記事に導線"],"cautions":["出会い系規制・年齢確認の案内。未成年向け表現は不可"]},{"id":"vod","label":"動画配信・サブスク・エンタメ","strong":["vod","動画配信","アニメ","ドラマ","映画","見放題","netflix","u-next","hulu","amazon prime","配信","見逃し"],"weak":["おすすめ","ランキング","感想","ネタバレ","声優","漫画","無料トライアル"],"offerTypes":[{"name":"動画配信サービス（無料トライアル登録）","action":"無料体験登録"},{"name":"電子書籍・漫画サービス","action":"会員登録・購入"},{"name":"音楽配信","action":"有料登録"}],"asps":["A8.net","afb（アフィb）","バリューコマース","もしもアフィリエイト","Amazonアソシエイト"],"angles":["作品名で検索される記事に『どこで見られるか』を添える","配信状況は変わるので更新日を明記"],"cautions":["配信有無・無料期間は公式で確認。ネタバレ・画像転載に注意"]},{"id":"game","label":"ゲーム・ホビー","strong":["ゲーム","switch","ps5","steam","ゲーミング","攻略","スマホゲーム","ガチャ","プラモ","フィギュア","ボードゲーム"],"weak":["レビュー","配信","実況","周辺機器","コントローラー","ヘッドセット","モニター"],"offerTypes":[{"name":"ゲーミングPC・周辺機器（物販）","action":"購入"},{"name":"ゲームアプリ（インストール・条件達成）","action":"インストール＋到達"},{"name":"ゲーム買取・中古","action":"買取申込"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","A8.net","もしもアフィリエイト"],"angles":["『このプレイ環境で使っている機材』紹介","初心者向けの機材選び"]},{"id":"music","label":"音楽・作曲・楽器","strong":["作曲","dtm","音楽教室","楽器","ギター","ピアノ","ボイトレ","弾き語り","編曲","作詞","ミックス","daw","バンド","ボカロ"],"weak":["音楽","演奏","曲","歌","ベース","ドラム","機材","コード進行"],"offerTypes":[{"name":"音楽教室・DTM教室（無料体験）","action":"無料体験・入会"},{"name":"オンライン音楽レッスン","action":"無料体験・入会"},{"name":"楽器・機材・作曲ソフト（物販）","action":"購入"}],"asps":["A8.net","もしもアフィリエイト","アクセストレード","Amazonアソシエイト"],"angles":["自分の曲や演奏を見本にして、使った機材と手順を見せる","体験レッスンの内容と費用を、受けた順に書く"]},{"id":"pet","label":"ペット","strong":["犬","猫","愛犬","愛猫","保護猫","ペット","ドッグフード","キャットフード","わんちゃん","ねこ","子犬","子猫","トリミング"],"weak":["フード","おやつ","しつけ","動物病院","保険","散歩","トイレ"],"offerTypes":[{"name":"プレミアムペットフード（定期初回）","action":"初回購入"},{"name":"ペット保険（資料請求・申込）","action":"資料請求・申込"},{"name":"ペット用品EC","action":"購入"}],"asps":["A8.net","afb（アフィb）","もしもアフィリエイト","Amazonアソシエイト"],"angles":["うちの子の食いつき・便の変化など具体的な観察","保険は補償内容を公式で確認して比較"]},{"id":"car","label":"車・バイク","strong":["車","軽自動車","クルマ","バイク","中古車","車検","査定","買取","カーリース","ドライブ","タイヤ"],"weak":["燃費","保険","洗車","ナビ","ドラレコ","納車","ローン"],"offerTypes":[{"name":"車・バイク一括査定","action":"査定申込"},{"name":"カーリース（申込）","action":"申込・審査通過"},{"name":"自動車保険一括見積もり","action":"見積もり"},{"name":"カー用品EC","action":"購入"}],"asps":["A8.net","アクセストレード","afb（アフィb）","楽天アフィリエイト"],"angles":["売却体験（査定額の推移は自分の実績のみ）","維持費の内訳記事"]},{"id":"insurance","label":"保険・相談サービス","strong":["保険","生命保険","医療保険","保険相談","fp","ファイナンシャルプランナー","見直し"],"weak":["保障","掛け捨て","加入","老後","年金","相続"],"offerTypes":[{"name":"保険の無料相談（面談完了）","action":"無料相談の面談完了"},{"name":"保険一括見積もり","action":"見積もり"}],"asps":["A8.net","アクセストレード","afb（アフィb）"],"angles":["ライフイベント（結婚・出産・住宅購入）ごとの見直し記事"],"cautions":["保険の比較・募集表現は規制あり。特定商品の断定的推奨は避ける"]},{"id":"gourmet","label":"外食・食べ歩き（寿司・カフェなど）","strong":["寿司","鮨","回転寿司","グルメ","食べ歩き","ランチ","ディナー","カフェ","居酒屋","ラーメン","焼肉","飲食店","食べログ","おまかせ","海鮮","握り"],"weak":["お店","予約","コース","食べ","美味しい","新メニュー","スイーツ","ネタ"],"offerTypes":[{"name":"お取り寄せ・産地直送の食品","action":"商品の購入"},{"name":"ふるさと納税の返礼品","action":"寄付"},{"name":"飲食店の予約サービス","action":"予約・来店"},{"name":"調理道具・器","action":"商品の購入"}],"asps":["楽天アフィリエイト","Amazonアソシエイト","バリューコマース","A8.net"],"angles":["店の紹介のあとに「家で食べるなら」で、お取り寄せを1つだけ置く","値段・量・届くまでの日数を表で比べる","行った店と、調べただけの店を分けて書く"],"cautions":["店のロゴや写真は、許可を取ってから使う"]},{"id":"food","label":"料理・宅食・お取り寄せ","strong":["レシピ","料理","宅食","ミールキット","お取り寄せ","弁当","おかず","自炊","作り置き","時短料理","ふるさと納税","食材宅配"],"weak":["簡単","冷凍","1食","節約","美味しい","食べ","スイーツ","コーヒー"],"offerTypes":[{"name":"食材宅配・ミールキット（初回お試し）","action":"お試しセット購入"},{"name":"冷凍宅食（初回購入）","action":"初回購入"},{"name":"ふるさと納税サイト","action":"寄付（購入）"},{"name":"お取り寄せEC","action":"購入"}],"asps":["A8.net","afb（アフィb）","楽天アフィリエイト","バリューコマース","もしもアフィリエイト"],"angles":["お試しセットの中身を写真で全部見せる","1食あたりの価格は公式の数字を日付付きで"]},{"id":"fashion","label":"ファッション・服","strong":["ファッション","コーデ","服","靴","スニーカー","バッグ","アクセサリー","ユニクロ","gu","古着","着回し"],"weak":["おしゃれ","季節","トレンド","体型","サイズ","プチプラ","ブランド"],"offerTypes":[{"name":"ファッションEC（購入）","action":"購入"},{"name":"服のサブスク・レンタル","action":"登録"},{"name":"ブランド買取","action":"買取申込"}],"asps":["楽天アフィリエイト","Amazonアソシエイト","バリューコマース","A8.net","もしもアフィリエイト"],"angles":["着用写真＋サイズ感（身長・体型）","シーン別コーデに商品リンク"]},{"id":"books","label":"本・漫画・学び","strong":["書評","読書","冊","本","漫画","マンガ","電子書籍","kindle","オーディオブック","audible","小説"],"weak":["おすすめ","要約","感想","名作","学び","自己啓発"],"offerTypes":[{"name":"電子書籍サービス（会員登録・購入）","action":"登録・購入"},{"name":"オーディオブック（無料体験）","action":"無料体験登録"},{"name":"書籍の物販リンク","action":"購入"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","A8.net","バリューコマース"],"angles":["要約・書評の末尾に『どこで読めるか』","ジャンル別まとめ"]},{"id":"smallbiz","label":"副業・ブログ運営・ビジネス","strong":["ブログ","アフィリエイト","副業","seo","wordpress","フリーランス","起業","マーケティング","sns運用","物販","せどり"],"weak":["収益","稼ぐ","集客","ツール","テンプレート","サーバー","ドメイン","デザイン"],"offerTypes":[{"name":"レンタルサーバー（契約）","action":"契約"},{"name":"WordPressテーマ・ツール","action":"購入"},{"name":"ASP自己アフィリエイト・会員登録","action":"会員登録"},{"name":"クラウドソーシング・スキル販売","action":"登録"}],"asps":["A8.net","もしもアフィリエイト","バリューコマース","afb（アフィb）"],"angles":["『自分の作業手順』をそのまま記事に","収益報告は実数のみ、再現性の断定はしない"],"cautions":["『誰でも稼げる』等は不可。実績は自分の数字だけ"]},{"id":"lifestyle","label":"暮らし・ライフスタイル全般","strong":["暮らし","ライフスタイル","日常","丁寧な暮らし","ミニマリスト","家事","掃除","収納"],"weak":["便利","おすすめ","買ってよかった","愛用","習慣","朝活"],"offerTypes":[{"name":"日用品・生活家電（物販）","action":"購入"},{"name":"家事代行・クリーニング","action":"初回利用"},{"name":"サブスク（日用品・コーヒーなど）","action":"登録"}],"asps":["Amazonアソシエイト","楽天アフィリエイト","もしもアフィリエイト","A8.net"],"angles":["『買ってよかったものまとめ』は定番で強い","使用シーンの写真"]}];
 const PLATFORM_LABEL = { website: "Webサイト・ブログ", instagram: "Instagram", x: "X（旧Twitter）", youtube: "YouTube", tiktok: "TikTok", note: "note", unknown: "不明" };
 function detectPlatform(url) {
   const u = url.toLowerCase();
@@ -2468,18 +2575,20 @@ function detectPlatform(url) {
   if (/^https?:\/\//.test(u)) return "website";
   return "unknown";
 }
+/** どのジャンルの文章にも出る言葉。これだけではジャンルを決めない */
+const COMMON = new Set(["おすすめ", "レビュー", "感想", "比較", "予約", "便利", "コスパ", "ランキング", "キャンペーン", "簡単", "節約", "スマホ", "習慣", "日常", "成分"]);
 function classify(input) {
   const title = (input.title || "").toLowerCase(), desc = (input.description || "").toLowerCase();
   const heads = (input.headings || []).join(" ").toLowerCase(), body = (input.body || "").toLowerCase();
   // 短い語が別の言葉の一部に当たるのを防ぐ（ai → email、本 → 日本）
   const count = (text, kw) => { const k = kw.toLowerCase(); if (!k || !text) return 0; const edge = /^[a-z]/.test(k) ? /[a-z]/ : /^[\u4e00-\u9fff]$/.test(k) ? /[\u4e00-\u9fff]/ : null; let n = 0, i = 0; while ((i = text.indexOf(k, i)) !== -1 && n < 30) { if (!edge || (!edge.test(text[i - 1] ?? "") && !edge.test(text[i + k.length] ?? ""))) n++; i += k.length; } return n; };
   const scored = GENRES.map((g) => {
-    let score = 0; const hits = new Set();
+    let score = 0, solid = false; const hits = new Set();
     for (const [kws, w] of [[g.strong, 2], [g.weak, 1]]) for (const kw of kws) {
-      const s = w * (count(title, kw) * 6 + count(desc, kw) * 4 + Math.min(count(heads, kw), 10) * 2 + Math.min(count(body, kw), 30) * 0.5);
-      if (s > 0) { score += s; hits.add(kw); }
+      const s = (COMMON.has(kw) ? 0.4 : w) * (count(title, kw) * 6 + count(desc, kw) * 4 + Math.min(count(heads, kw), 10) * 2 + Math.min(count(body, kw), 30) * 0.5);
+      if (s > 0) { score += s; hits.add(kw); if (w === 2 && !COMMON.has(kw)) solid = true; }
     }
-    return { id: g.id, label: g.label, score, hits: [...hits].slice(0, 8) };
+    return { id: g.id, label: g.label, score: solid ? score : score * 0.5, solid, hits: [...hits].slice(0, 8) };
   }).filter((g) => g.score > 0).sort((a, b) => b.score - a.score);
   const total = scored.reduce((a, g) => a + g.score, 0) || 1;
   return scored.map((g) => ({ ...g, share: g.score / total }));
@@ -2491,7 +2600,7 @@ function fromText(text, title) {
 function recommendFrom(ex, platform) {
   const genres = classify(ex), top = genres.filter((g, i) => i === 0 || g.share >= 0.12).slice(0, 3);
   const len = (ex.body || "").length + (ex.description || "").length + (ex.title || "").length;
-  const confidence = !top.length ? "low" : top[0].share >= 0.45 && len > 800 ? "high" : top[0].share >= 0.3 && len > 300 ? "medium" : "low";
+  const confidence = !top.length || !top[0].solid ? "low" : top[0].share >= 0.45 && len > 800 ? "high" : top[0].share >= 0.3 && len > 300 ? "medium" : "low";
   const picks = top.map((g) => GENRES.find((x) => x.id === g.id));
   const matched = S.offers.filter((o) => { const c = classify({ title: o.name, description: o.cond || "" }); return c.length && top.some((t) => t.id === c[0].id); });
   const notes = [];
@@ -2500,7 +2609,7 @@ function recommendFrom(ex, platform) {
   if (!top.length) notes.push("ジャンルを特定できませんでした。媒体の主なテーマを表す文章を貼り付けてください。");
   return { genres: genres.slice(0, 6), confidence, picks, matched, notes, platform, title: ex.title };
 }
-const GUIDE = { music: "music", career: "career", beauty: "cosme", fitness: "gym", english: "english", programming: "skill", parenting: "kids", gadget: "hobby", game: "hobby", telecom: "net", housing: "home", dating: "match", vod: "vod", books: "ebook", pet: "pet", car: "car", food: "meal", smallbiz: "server" };
+const GUIDE = { sleep: "sleep", gourmet: "gourmet", music: "music", career: "career", beauty: "cosme", fitness: "gym", english: "english", programming: "skill", parenting: "kids", gadget: "hobby", game: "hobby", telecom: "net", housing: "home", dating: "match", vod: "vod", books: "ebook", pet: "pet", car: "car", food: "meal", smallbiz: "server" };
 let recState = { result: null, note: "", busy: false };
 async function fetchViaReader(url) {
   // ブラウザからは他サイトを直接読めない（CORS）ため、公開ページをテキスト化する外部サービス（Jina Reader）を経由する
@@ -2526,7 +2635,7 @@ function recommendView() {
   ${r ? `<section class="card"><div class="row"><h2 style="margin:0">${esc((r.title || "貼り付けたテキスト").slice(0, 40))}</h2><span class="pill">${PLATFORM_LABEL[r.platform]}</span><span class="pill ${r.confidence === "high" ? "good" : r.confidence === "medium" ? "acc" : ""}">確からしさ：${CONF[r.confidence]}</span></div>
     ${r.notes.map((n) => `<p class="note" style="margin-top:8px">${esc(n)}</p>`).join("")}
     <p class="small" style="margin:12px 0 4px;font-weight:700">ジャンル判定</p>
-    ${r.genres.length ? r.genres.map((g) => `<div class="row" style="gap:6px;margin-bottom:4px"><span style="width:9em;font-size:13px">${esc(g.label)}</span><span class="bar" style="flex:1;height:8px"><i style="width:${Math.round(g.share * 100)}%"></i></span><span class="small muted" style="width:3em;text-align:right">${Math.round(g.share * 100)}%</span></div>`).join("") : '<p class="muted small">判定できませんでした</p>'}
+    ${r.genres.length ? r.genres.map((g) => `<div class="row" style="gap:6px;margin-bottom:4px"><span style="width:9em;font-size:13px">${esc(g.label)}</span><span class="bar" style="flex:1;height:8px"><i style="width:${Math.round(g.share * 100)}%"></i></span><span class="small muted" style="width:3em;text-align:right">${Math.round(g.share * 100)}%</span></div>`).join("") + `<p class="small muted" style="margin:6px 0 0">1位の根拠になった言葉：${r.genres[0].hits.map(esc).join("、")}</p>` : '<p class="muted small">判定できませんでした</p>'}
   </section>
   ${r.picks.map((p, i) => `<section class="card"><h2>${i + 1}. ${esc(p.label)} に合う案件</h2>${GUIDE[p.id] ? `<p style="margin:0 0 6px"><button class="btn" data-genre="${GUIDE[p.id]}">やり方と収入の推定を見る →</button></p>` : ""}<p class="small muted" style="margin:0 0 8px">探す場所：${p.asps.map(esc).join("・")}</p>
     <div class="grid2"><div><p class="small" style="margin:0 0 4px;font-weight:700">案件の種類と成果条件のタイプ</p>${p.offerTypes.map((o) => `<div style="border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:4px;font-size:13px"><strong>${esc(o.name)}</strong> <span class="muted">${esc(o.action)}</span></div>`).join("")}</div>

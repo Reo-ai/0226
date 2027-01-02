@@ -35,9 +35,12 @@ export const GENRES: GenreDef[] = [
   { id: "fitness", label: "ダイエット・筋トレ・フィットネス", strong: ["ダイエット", "筋トレ", "宅トレ", "運動", "トレーニング", "ジム", "プロテイン", "痩せ", "体脂肪", "糖質", "ヨガ", "ピラティス"], weak: ["体重", "食事", "カロリー", "腹筋", "ランニング", "ストレッチ", "姿勢", "健康"],
     offerTypes: [{ name: "パーソナルジム（無料カウンセリング）", action: "無料カウンセリング来店" }, { name: "オンラインフィットネス・ヨガ", action: "無料体験・有料登録" }, { name: "プロテイン・サプリ（定期）", action: "初回購入" }, { name: "宅食・置き換え食", action: "購入" }],
     asps: ["A8.net", "afb（アフィb）", "もしもアフィリエイト", "Amazonアソシエイト"], angles: ["『〇日続けた記録』など継続のリアルが刺さる", "ジム比較は料金体系・解約条件を自分で確認して書く", "自宅派/ジム派で読者を分ける"], cautions: ["『〇kg痩せる』の断定は不可。体験は『個人の結果』と明記"] },
-  { id: "health", label: "健康・サプリ・睡眠", strong: ["サプリ", "睡眠", "不眠", "腸活", "乳酸菌", "疲労", "免疫", "血糖", "血圧", "整体", "マッサージ"], weak: ["健康", "栄養", "ビタミン", "体調", "ストレス", "肩こり", "腰痛", "目の疲れ"],
+  { id: "health", label: "健康・サプリ", strong: ["サプリ", "腸活", "乳酸菌", "疲労", "免疫", "血糖", "血圧", "整体", "マッサージ"], weak: ["健康", "栄養", "ビタミン", "体調", "ストレス", "肩こり", "腰痛", "目の疲れ"],
     offerTypes: [{ name: "健康食品・サプリ（定期初回）", action: "初回購入" }, { name: "マットレス・寝具", action: "購入" }, { name: "オンライン診療・検査キット", action: "申込" }],
     asps: ["afb（アフィb）", "A8.net", "もしもアフィリエイト", "楽天アフィリエイト"], angles: ["悩み（眠れない等）→試したこと→変化の順", "成分や機能性表示は公式記載の範囲で引用"], cautions: ["薬機法・健康増進法: 病気が治る、予防できる等の表現は不可"] },
+  { id: "sleep", label: "睡眠・寝具", strong: ["睡眠", "不眠", "眠れない", "寝つき", "寝付き", "安眠", "快眠", "枕", "枕選び", "抱き枕", "枕カバー", "マットレス", "布団", "寝具", "パジャマ", "アイマスク", "寝室", "おやすみ", "二度寝", "ベッド"], weak: ["眠い", "眠る", "眠り", "朝起き", "目覚まし", "夜更かし", "いびき", "羊", "毛布", "シーツ", "照明"],
+    offerTypes: [{ name: "枕", action: "商品の購入" }, { name: "マットレス・布団", action: "商品の購入" }, { name: "アイマスク・耳栓・パジャマ", action: "商品の購入" }],
+    asps: ["A8.net（メーカー直販）", "もしもアフィリエイト", "楽天アフィリエイト", "Amazonアソシエイト"], angles: ["高さ・素材・洗えるかを、公式の数字で比べる", "2,000円台と1万円台の違いを1枚の表にする", "使っていない商品は「調べてまとめた」と書く"], cautions: ["「眠れる」「疲れが取れる」「肩こりが治る」など、体への効果は書かない"] },
   { id: "english", label: "英語・語学学習", strong: ["英語", "toeic", "英会話", "オンライン英会話", "留学", "英検", "toefl", "ielts", "単語", "リスニング"], weak: ["勉強", "学習", "教材", "スピーキング", "発音", "海外", "外国人"],
     offerTypes: [{ name: "オンライン英会話（無料体験）", action: "無料体験レッスン" }, { name: "英語コーチング（無料カウンセリング）", action: "無料カウンセリング" }, { name: "英語学習アプリ", action: "有料登録" }, { name: "留学エージェント", action: "資料請求・相談" }],
     asps: ["A8.net", "afb（アフィb）", "バリューコマース", "アクセストレード"], angles: ["スコアの推移を記録として見せる（数字は自分の実績のみ）", "『無料体験の流れ』を画像付きで", "目的別（TOEIC/会話/留学）で比較"] },
@@ -53,7 +56,7 @@ export const GENRES: GenreDef[] = [
   { id: "telecom", label: "通信・光回線・格安SIM", strong: ["光回線", "格安sim", "sim", "wifi", "wi-fi", "ポケットwifi", "回線", "ギガ", "通信費", "mvno", "乗り換え", "mnp"], weak: ["スマホ", "料金", "速度", "契約", "解約", "キャンペーン", "節約"],
     offerTypes: [{ name: "光回線（申込＋開通）", action: "申込・開通" }, { name: "格安SIM（MNP契約）", action: "契約" }, { name: "ホームルーター・ポケットWi-Fi", action: "契約" }],
     asps: ["A8.net", "アクセストレード", "afb（アフィb）", "バリューコマース"], angles: ["『今の契約から乗り換えてこう変わった』の実例", "料金は公式の最新表記を日付付きで引用", "解約金・縛りを先に書く"], cautions: ["キャンペーン条件は変わりやすい。更新日を明記"] },
-  { id: "travel", label: "旅行・ホテル・おでかけ", strong: ["旅行", "ホテル", "温泉", "観光", "宿", "飛行機", "航空券", "旅", "海外旅行", "国内旅行", "キャンプ"], weak: ["予約", "おすすめ", "グルメ", "絶景", "週末", "レンタカー", "マイル", "格安"],
+  { id: "travel", label: "旅行・ホテル・おでかけ", strong: ["旅行", "ホテル", "温泉", "観光", "宿", "飛行機", "航空券", "旅", "海外旅行", "国内旅行", "キャンプ"], weak: ["予約", "おすすめ", "絶景", "週末", "レンタカー", "マイル", "格安"],
     offerTypes: [{ name: "宿泊予約サイト", action: "予約・宿泊完了" }, { name: "航空券・ツアー予約", action: "予約" }, { name: "レンタカー・アクティビティ予約", action: "予約" }, { name: "旅行向けクレジットカード", action: "カード発行" }],
     asps: ["バリューコマース", "A8.net", "楽天アフィリエイト", "もしもアフィリエイト"], angles: ["モデルコース＋そのまま予約できる導線", "『このホテルを選んだ理由』を写真付きで", "旅費内訳の公開はクリックされやすい"] },
   { id: "housing", label: "引越し・不動産・暮らし", strong: ["引越し", "引っ越し", "賃貸", "不動産", "マイホーム", "住宅ローン", "リフォーム", "一人暮らし", "物件", "間取り"], weak: ["家賃", "新生活", "収納", "インテリア", "家具", "掃除", "暮らし"],
@@ -80,7 +83,10 @@ export const GENRES: GenreDef[] = [
   { id: "insurance", label: "保険・相談サービス", strong: ["保険", "生命保険", "医療保険", "保険相談", "fp", "ファイナンシャルプランナー", "見直し"], weak: ["保障", "掛け捨て", "加入", "老後", "年金", "相続"],
     offerTypes: [{ name: "保険の無料相談（面談完了）", action: "無料相談の面談完了" }, { name: "保険一括見積もり", action: "見積もり" }],
     asps: ["A8.net", "アクセストレード", "afb（アフィb）"], angles: ["ライフイベント（結婚・出産・住宅購入）ごとの見直し記事"], cautions: ["保険の比較・募集表現は規制あり。特定商品の断定的推奨は避ける"] },
-  { id: "food", label: "料理・宅食・グルメ", strong: ["レシピ", "料理", "宅食", "ミールキット", "お取り寄せ", "グルメ", "弁当", "おかず", "自炊", "作り置き", "時短料理", "ふるさと納税", "食材宅配"], weak: ["簡単", "冷凍", "1食", "節約", "美味しい", "食べ", "スイーツ", "コーヒー"],
+  { id: "gourmet", label: "外食・食べ歩き（寿司・カフェなど）", strong: ["寿司", "鮨", "回転寿司", "グルメ", "食べ歩き", "ランチ", "ディナー", "カフェ", "居酒屋", "ラーメン", "焼肉", "飲食店", "食べログ", "おまかせ", "海鮮", "握り"], weak: ["お店", "予約", "コース", "食べ", "美味しい", "新メニュー", "スイーツ", "ネタ"],
+    offerTypes: [{ name: "お取り寄せ・産地直送の食品", action: "商品の購入" }, { name: "ふるさと納税の返礼品", action: "寄付" }, { name: "飲食店の予約サービス", action: "予約・来店" }, { name: "調理道具・器", action: "商品の購入" }],
+    asps: ["楽天アフィリエイト", "Amazonアソシエイト", "バリューコマース", "A8.net"], angles: ["店の紹介のあとに「家で食べるなら」で、お取り寄せを1つだけ置く", "値段・量・届くまでの日数を表で比べる", "行った店と、調べただけの店を分けて書く"], cautions: ["店のロゴや写真は、許可を取ってから使う"] },
+  { id: "food", label: "料理・宅食・お取り寄せ", strong: ["レシピ", "料理", "宅食", "ミールキット", "お取り寄せ", "弁当", "おかず", "自炊", "作り置き", "時短料理", "ふるさと納税", "食材宅配"], weak: ["簡単", "冷凍", "1食", "節約", "美味しい", "食べ", "スイーツ", "コーヒー"],
     offerTypes: [{ name: "食材宅配・ミールキット（初回お試し）", action: "お試しセット購入" }, { name: "冷凍宅食（初回購入）", action: "初回購入" }, { name: "ふるさと納税サイト", action: "寄付（購入）" }, { name: "お取り寄せEC", action: "購入" }],
     asps: ["A8.net", "afb（アフィb）", "楽天アフィリエイト", "バリューコマース", "もしもアフィリエイト"], angles: ["お試しセットの中身を写真で全部見せる", "1食あたりの価格は公式の数字を日付付きで"] },
   { id: "fashion", label: "ファッション・服", strong: ["ファッション", "コーデ", "服", "靴", "スニーカー", "バッグ", "アクセサリー", "ユニクロ", "gu", "古着", "着回し"], weak: ["おしゃれ", "季節", "トレンド", "体型", "サイズ", "プチプラ", "ブランド"],
@@ -144,7 +150,7 @@ export function detectAffiliateLinks(links: string[]): string[] {
   return [...found];
 }
 
-export type GenreScore = { id: string; label: string; score: number; share: number; hits: string[] };
+export type GenreScore = { id: string; label: string; score: number; share: number; solid: boolean; hits: string[] };
 
 /**
  * 語の出現回数（上限30）。短い語が別の言葉の一部に当たるのを防ぐ。
@@ -162,21 +168,24 @@ export function countKeyword(text: string, kw: string): number {
   return n;
 }
 
+/** どのジャンルの文章にも出る言葉。これだけではジャンルを決めない */
+const COMMON = new Set(["おすすめ", "レビュー", "感想", "比較", "予約", "便利", "コスパ", "ランキング", "キャンペーン", "簡単", "節約", "スマホ", "習慣", "日常", "成分"]);
+
 /** ジャンル判定。タイトル・説明は重く、本文は出現回数（上限あり）で加点する */
 export function classify(input: { title?: string; description?: string; headings?: string[]; body?: string }): GenreScore[] {
   const title = (input.title ?? "").toLowerCase(), desc = (input.description ?? "").toLowerCase();
   const heads = (input.headings ?? []).join(" ").toLowerCase(), body = (input.body ?? "").toLowerCase();
   const count = countKeyword;
   const scored = GENRES.map((g) => {
-    let score = 0; const hits = new Set<string>();
+    let score = 0, solid = false; const hits = new Set<string>();
     for (const [kws, w] of [[g.strong, 2], [g.weak, 1]] as [string[], number][]) {
       for (const kw of kws) {
         const t = count(title, kw), d = count(desc, kw), hd = count(heads, kw), b = count(body, kw);
-        const s = w * (t * 6 + d * 4 + Math.min(hd, 10) * 2 + Math.min(b, 30) * 0.5);
-        if (s > 0) { score += s; hits.add(kw); }
+        const s = (COMMON.has(kw) ? 0.4 : w) * (t * 6 + d * 4 + Math.min(hd, 10) * 2 + Math.min(b, 30) * 0.5);
+        if (s > 0) { score += s; hits.add(kw); if (w === 2 && !COMMON.has(kw)) solid = true; }
       }
     }
-    return { id: g.id, label: g.label, score, hits: [...hits].slice(0, 8) };
+    return { id: g.id, label: g.label, score: solid ? score : score * 0.5, solid, hits: [...hits].slice(0, 8) };
   }).filter((g) => g.score > 0).sort((a, b) => b.score - a.score);
   const total = scored.reduce((a, g) => a + g.score, 0) || 1;
   return scored.map((g) => ({ ...g, share: g.score / total }));
@@ -198,7 +207,7 @@ export function recommend(ex: Extracted, platform: Platform, userOffers: { id: s
   const genres = classify(ex);
   const top = genres.filter((g, i) => i === 0 || g.share >= 0.12).slice(0, 3);
   const textLen = ex.body.length + ex.description.length + ex.title.length;
-  const confidence: Recommendation["confidence"] = !top.length ? "low" : top[0].share >= 0.45 && textLen > 800 ? "high" : top[0].share >= 0.3 && textLen > 300 ? "medium" : "low";
+  const confidence: Recommendation["confidence"] = !top.length || !top[0].solid ? "low" : top[0].share >= 0.45 && textLen > 800 ? "high" : top[0].share >= 0.3 && textLen > 300 ? "medium" : "low";
   const picks = top.map((g) => { const d = GENRES.find((x) => x.id === g.id)!; return { genre: g.id, label: d.label, offerTypes: d.offerTypes, asps: d.asps, angles: d.angles, cautions: d.cautions ?? [] }; });
   const matchedOffers = userOffers.flatMap((o) => {
     const c = classify({ title: o.name, description: `${o.category} ${o.targetAudience ?? ""}` });
